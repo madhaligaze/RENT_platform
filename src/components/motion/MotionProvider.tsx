@@ -38,14 +38,14 @@ export function MotionProvider({ children }: { children: ReactNode }) {
 }
 
 /**
- * Реакция на смену страницы. Отдельный компонент: путь — данные запроса,
+ * Реакция на смену страницы. Отдельный компонент: путь - данные запроса,
  * поэтому он рендерится внутри Suspense (в SiteFrame), а не в корне.
  */
 export function RouteEffects() {
   const pathname = usePathname();
   useEffect(() => {
     if (!window.location.hash) window.__lenis?.scrollTo(0, { immediate: true });
-    // Новая страница — пересчитываем позиции триггеров после отрисовки.
+    // Новая страница - пересчитываем позиции триггеров после отрисовки.
     const id = requestAnimationFrame(() => ScrollTrigger.refresh());
     return () => cancelAnimationFrame(id);
   }, [pathname]);

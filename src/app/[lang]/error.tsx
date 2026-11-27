@@ -1,6 +1,6 @@
 "use client";
 
-/** Если бэкенд недоступен или упал — спокойная страница вместо белого экрана. */
+/** Если бэкенд недоступен или упал - спокойная страница вместо белого экрана. */
 export default function ErrorPage({ reset }: { error: Error & { digest?: string }; reset: () => void }) {
   return (
     <section data-tone="stage" className="on-stage gutter flex min-h-svh flex-col justify-end bg-stage pb-16 pt-[var(--header-h)] text-white">

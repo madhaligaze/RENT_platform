@@ -67,7 +67,7 @@ export function CatalogClient({
     setF((prev) => ({ ...prev, ...patch }));
   }, []);
 
-  // Состояние фильтров — в адресе: ссылкой можно поделиться, «назад» работает.
+  // Состояние фильтров - в адресе: ссылкой можно поделиться, «назад» работает.
   useEffect(() => {
     const url = `${window.location.pathname}${toQuery(f)}`;
     window.history.replaceState(null, "", url);
@@ -155,7 +155,7 @@ export function CatalogClient({
     </div>
   );
 
-  const field = "h-12 w-full rounded-full border border-line bg-paper/60 px-4 text-[0.95rem] outline-none transition-colors focus:border-ink lg:h-10";
+  const field = "h-12 w-full border border-line bg-paper/60 px-4 text-[0.95rem] outline-none transition-colors focus:border-ink lg:h-10";
   const controls = (
     <>
       <label className="block">
@@ -187,8 +187,8 @@ export function CatalogClient({
         </select>
       </label>
       <label className="flex h-12 cursor-pointer items-center gap-3 self-end lg:h-10">
-        <span className={cn("relative h-6 w-11 rounded-full transition-colors", f.avail ? "bg-ok" : "bg-ink/20")}>
-          <span className={cn("absolute top-0.5 size-5 rounded-full bg-white shadow transition-transform", f.avail ? "translate-x-[22px]" : "translate-x-0.5")} />
+        <span className={cn("relative h-6 w-11 transition-colors", f.avail ? "bg-ink" : "bg-ink/20")}>
+          <span className={cn("absolute top-0.5 size-5 bg-white transition-transform", f.avail ? "translate-x-[22px]" : "translate-x-0.5")} />
         </span>
         <input type="checkbox" className="sr-only" checked={f.avail} onChange={(e) => update({ avail: e.target.checked })} />
         <span>{dict.catalog.onlyAvailable}</span>
@@ -272,7 +272,7 @@ export function CatalogClient({
       <div className="fixed inset-x-0 bottom-0 z-40 flex justify-center pb-[max(1rem,env(safe-area-inset-bottom))] lg:hidden">
         <button type="button" onClick={() => setSheet(true)} className="pill pill-ink h-14! px-7! shadow-[0_12px_30px_-10px_rgba(0,0,0,.5)]">
           {dict.catalog.filters}
-          {activeCount > 0 && <span className="t-label grid size-6 place-items-center rounded-full bg-concrete text-ink">{activeCount}</span>}
+          {activeCount > 0 && <span className="t-label grid size-6 place-items-center bg-concrete text-ink">{activeCount}</span>}
         </button>
       </div>
       {sheet && (
@@ -299,8 +299,9 @@ function Chip({ on, onClick, children }: { on: boolean; onClick: () => void; chi
       onClick={onClick}
       aria-pressed={on}
       className={cn(
-        "inline-flex h-10 shrink-0 items-center gap-2 rounded-full border px-4 text-[0.92rem] transition-colors duration-300",
-        on ? "border-ink bg-ink text-concrete" : "border-line hover:border-ink",
+        "inline-flex h-10 shrink-0 items-center gap-2 border px-4 text-[0.92rem] transition-colors duration-300",
+        // выбранное - рамкой и весом, без залитой капсулы
+        on ? "border-ink font-semibold" : "border-line text-ink-2 hover:border-ink",
       )}
     >
       {children}
@@ -310,14 +311,14 @@ function Chip({ on, onClick, children }: { on: boolean; onClick: () => void; chi
 
 function ViewToggle({ view, onChange, dict }: { view: Filters["view"]; onChange: (v: Filters["view"]) => void; dict: Dictionary["catalog"] }) {
   return (
-    <div className="t-label flex h-10 rounded-full border border-line p-1">
+    <div className="t-label flex h-10 gap-4">
       {(["list", "map"] as const).map((v) => (
         <button
           key={v}
           type="button"
           onClick={() => onChange(v)}
           aria-pressed={view === v}
-          className={cn("rounded-full px-4 transition-colors", view === v ? "bg-ink text-concrete" : "opacity-60 hover:opacity-100")}
+          className={cn("border-b-2 transition-colors", view === v ? "border-ink font-semibold" : "border-transparent opacity-60 hover:opacity-100")}
         >
           {v === "list" ? dict.list : dict.map}
         </button>
@@ -346,7 +347,7 @@ function FilterSheet({ children, onClose, title, closeLabel }: { children: React
     <div className="fixed inset-0 z-[80] lg:hidden" role="dialog" aria-modal="true" aria-label={title}>
       <div className="absolute inset-0 bg-stage/50" onClick={onClose} />
       <div ref={panel} className="absolute inset-x-0 bottom-0 max-h-[88svh] overflow-y-auto rounded-t-3xl bg-concrete px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-4" data-lenis-prevent>
-        <div className="mx-auto mb-5 h-1 w-10 rounded-full bg-ink/20" />
+        <div className="mx-auto mb-5 h-1 w-10 bg-ink/20" />
         <div className="mb-6 flex items-center justify-between">
           <p className="t-h3">{title}</p>
           <button type="button" onClick={onClose} className="t-label underline underline-offset-4">

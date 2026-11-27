@@ -137,7 +137,7 @@ export function Header({ locale, brand, phone, whatsapp, dict }: Props) {
                   key={l}
                   href={swapLocale(pathname, l)}
                   hrefLang={l === "kz" ? "kk" : l}
-                  className={cn("rounded-full px-2 py-1.5 transition-opacity", l === locale ? "opacity-100" : "opacity-45 hover:opacity-100")}
+                  className={cn("px-2 py-1.5 transition-opacity", l === locale ? "font-semibold opacity-100" : "opacity-45 hover:opacity-100")}
                 >
                   {localeLabel[l]}
                 </Link>
@@ -196,7 +196,7 @@ export function Header({ locale, brand, phone, whatsapp, dict }: Props) {
                 <Link
                   key={l}
                   href={swapLocale(pathname, l)}
-                  className={cn("rounded-full border px-4 py-2.5", l === locale ? "border-white bg-white text-ink" : "border-white/25")}
+                  className={cn("border px-4 py-2.5", l === locale ? "border-white font-semibold" : "border-white/25 opacity-60")}
                 >
                   {localeLabel[l]}
                 </Link>

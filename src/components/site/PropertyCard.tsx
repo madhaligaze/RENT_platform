@@ -78,9 +78,9 @@ export function PropertyCard({
         {/* полоса цвета категории выезжает снизу при наведении */}
         <span className="absolute inset-x-0 bottom-0 h-1.5 origin-left scale-x-0 bg-[var(--cat)] transition-transform duration-700 ease-[var(--ease-out-quint)] group-hover:scale-x-100" />
         <div className="absolute left-3 top-3 flex items-center gap-2">
-          <span className="t-label rounded-full bg-[var(--cat)] px-2.5 py-1.5 text-[var(--cat-ink)]">{p.code}</span>
+          <span className="t-label bg-[var(--cat)] px-2.5 py-1.5 text-[var(--cat-ink)]">{p.code}</span>
         </div>
-        <div className="absolute bottom-3 left-3 rounded-full bg-paper/90 px-2.5 py-1.5 text-ink backdrop-blur">
+        <div className="absolute bottom-3 left-3 bg-paper/90 px-2.5 py-1.5 text-ink backdrop-blur">
           <StatusBadge status={p.status} dict={dict.status} availableFrom={p.availableFrom} locale={locale} />
         </div>
       </div>
@@ -99,7 +99,8 @@ export function PropertyCard({
           )}
         >
           <span className="t-num text-2xl font-light tracking-[-0.04em] lg:text-3xl">{formatArea(p.area, locale)}</span>
-          <span className="justify-self-end text-right text-[0.95rem]">
+          {/* сданное помещение: цена зачёркнута - статус читается без цвета */}
+          <span className={cn("justify-self-end text-right text-[0.95rem]", muted && "line-through decoration-1 opacity-50")}>
             <PriceBlock p={p} dict={dict} locale={locale} />
           </span>
         </div>

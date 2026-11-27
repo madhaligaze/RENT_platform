@@ -1,4 +1,4 @@
-/** Пока страница догружается при переходе — тонкая полоса прогресса в цвете «сцены». */
+/** Пока страница догружается при переходе - тонкая полоса прогресса в цвете «сцены». */
 export default function Loading() {
   return (
     <div className="pointer-events-none fixed inset-x-0 top-0 z-[80] h-0.5 overflow-hidden" aria-busy="true" aria-label="Загрузка">

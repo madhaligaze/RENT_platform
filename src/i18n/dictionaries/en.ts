@@ -67,7 +67,7 @@ const en: Dictionary = {
     sortPriceDesc: "Price ↓",
     found: "Found",
     nothing: "Nothing matches these filters right now",
-    nothingHint: "Clear some filters or send a request — we will find a match before it is published.",
+    nothingHint: "Clear some filters or send a request - we will find a match before it is published.",
     reset: "Reset",
     filters: "Filters",
     show: "Show",
@@ -98,7 +98,7 @@ const en: Dictionary = {
     no: "No",
     updated: "Updated",
     openMap: "Open in maps",
-    rentedNote: "This space is currently leased. Send a request — we will let you know when it frees up or suggest a similar one.",
+    rentedNote: "This space is currently leased. Send a request - we will let you know when it frees up or suggest a similar one.",
   },
   lead: {
     title: "Request a viewing",

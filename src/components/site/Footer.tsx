@@ -72,7 +72,7 @@ export function Footer({ site, dict, locale }: { site: SiteSettings; dict: Dicti
               <Link
                 key={l}
                 href={`/${l}`}
-                className={l === locale ? "rounded-full bg-white px-3 py-1.5 text-ink" : "rounded-full px-3 py-1.5 opacity-50 hover:opacity-100"}
+                className={l === locale ? "border-b border-white px-1 py-1.5 font-semibold" : "px-1 py-1.5 opacity-50 hover:opacity-100"}
               >
                 {localeLabel[l]}
               </Link>

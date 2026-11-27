@@ -1,7 +1,7 @@
 // Копирует общий код из /shared в три проекта: витрину (src/shared), админку и бэкенд.
 // Каждый проект живёт в своём репозитории и деплоится отдельно, поэтому копии коммитятся вместе с ним.
-//   node scripts/sync-shared.mjs          — скопировать
-//   node scripts/sync-shared.mjs --check  — проверить, что копии не отстали (для CI / перед публикацией)
+//   node scripts/sync-shared.mjs          - скопировать
+//   node scripts/sync-shared.mjs --check  - проверить, что копии не отстали (для CI / перед публикацией)
 import { mkdirSync, readFileSync, readdirSync, writeFileSync, existsSync, statSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -19,8 +19,8 @@ const targets = [
 
 const header = (file) =>
   file.endsWith(".css")
-    ? "/* АВТОКОПИЯ из /shared основного репозитория — правьте там и запустите `pnpm sync:shared`. */\n"
-    : "// АВТОКОПИЯ из /shared основного репозитория — правьте там и запустите `pnpm sync:shared`.\n";
+    ? "/* АВТОКОПИЯ из /shared основного репозитория - правьте там и запустите `pnpm sync:shared`. */\n"
+    : "// АВТОКОПИЯ из /shared основного репозитория - правьте там и запустите `pnpm sync:shared`.\n";
 
 function walk(dir, rel = "") {
   return readdirSync(dir).flatMap((name) => {

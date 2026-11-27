@@ -1,8 +1,8 @@
 // Локальная разработка всех трёх сервисов одной командой: `pnpm dev`
-//  1. общий Postgres (PGlite) на 127.0.0.1:5433 — данные в .data/pglite;
-//  2. бэкенд http://localhost:4000 — сам накатывает миграции, создаёт владельца и демо-объекты;
-//  3. когда бэкенд ответил на /health — витрина http://localhost:3000 и админка http://localhost:3001.
-// Если задан DATABASE_URL (свой Postgres) — PGlite не запускается.
+//  1. общий Postgres (PGlite) на 127.0.0.1:5433 - данные в .data/pglite;
+//  2. бэкенд http://localhost:4000 - сам накатывает миграции, создаёт владельца и демо-объекты;
+//  3. когда бэкенд ответил на /health - витрина http://localhost:3000 и админка http://localhost:3001.
+// Если задан DATABASE_URL (свой Postgres) - PGlite не запускается.
 // Перед первым запуском: `pnpm setup` (ставит зависимости всех трёх проектов).
 import { spawn } from "node:child_process";
 import { existsSync, mkdirSync } from "node:fs";
@@ -16,7 +16,7 @@ const log = (tag, line) => process.stdout.write(`${color[tag] ?? ""}[${tag}]${re
 
 for (const dir of ["node_modules", "admin/node_modules", "backend/node_modules"]) {
   if (!existsSync(path.join(root, dir))) {
-    log("dev", `нет ${dir} — сначала выполните: pnpm setup`);
+    log("dev", `нет ${dir} - сначала выполните: pnpm setup`);
     process.exit(1);
   }
 }
@@ -36,7 +36,7 @@ if (!databaseUrl) {
     await server.start();
   } catch (e) {
     if (e?.code === "EADDRINUSE") {
-      log("db", "порт 5433 занят — похоже, `pnpm dev` уже запущен в другом окне. Остановите его (Ctrl+C) и повторите.");
+      log("db", "порт 5433 занят - похоже, `pnpm dev` уже запущен в другом окне. Остановите его (Ctrl+C) и повторите.");
       await db.close();
       process.exit(1);
     }
@@ -82,7 +82,7 @@ function run(tag, args, cwd) {
   return child;
 }
 
-/** На Windows `kill()` не трогает внуков (next dev, tsx) — гасим всё дерево процессов. */
+/** На Windows `kill()` не трогает внуков (next dev, tsx) - гасим всё дерево процессов. */
 function killTree(child) {
   if (child.exitCode !== null || !child.pid) return;
   if (process.platform === "win32") spawn("taskkill", ["/pid", String(child.pid), "/T", "/F"], { stdio: "ignore" });
@@ -108,7 +108,7 @@ for (;;) {
     if (r.ok) break;
   } catch {}
   if (Date.now() - started > 180_000) {
-    log("dev", "бэкенд не поднялся за 3 минуты — см. ошибки выше");
+    log("dev", "бэкенд не поднялся за 3 минуты - см. ошибки выше");
     await shutdown(1);
   }
   await new Promise((r) => setTimeout(r, 1000));

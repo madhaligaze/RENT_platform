@@ -9,7 +9,7 @@ import { PropertyCard, type CardDict } from "../site/PropertyCard";
 import { Arrow } from "../site/bits";
 import { gsap, useGSAP, isFinePointer, prefersReducedMotion } from "../motion/gsap";
 
-/** Плёнка избранных объектов: на десктопе вертикальный скролл двигает ленту вбок, на телефоне — свайп. */
+/** Плёнка избранных объектов: на десктопе вертикальный скролл двигает ленту вбок, на телефоне - свайп. */
 export function Featured({
   items,
   types,
@@ -46,7 +46,7 @@ export function Featured({
           invalidateOnRefresh: true,
         },
       });
-      // Карточки слегка «плывут» с разной скоростью — живая плёнка.
+      // Карточки слегка «плывут» с разной скоростью - живая плёнка.
       el.querySelectorAll<HTMLElement>("[data-drift]").forEach((card, i) => {
         gsap.fromTo(
           card,
@@ -91,7 +91,7 @@ export function Featured({
           className="group flex w-[60vw] shrink-0 snap-start flex-col justify-end border-l border-white/15 pl-6 sm:w-[30vw] lg:w-[22vw]"
         >
           <span className="t-h2">{labels.all}</span>
-          <span className="mt-6 grid size-16 place-items-center rounded-full bg-white text-ink transition-transform duration-500 group-hover:scale-110">
+          <span className="mt-6 grid size-16 place-items-center bg-white text-ink transition-transform duration-500 group-hover:translate-x-2">
             <Arrow className="size-6" />
           </span>
         </Link>

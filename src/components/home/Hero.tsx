@@ -43,7 +43,8 @@ export function Hero(p: Props) {
       const intro = gsap.timeline({ defaults: { ease: "expo.out" } });
       intro
         .fromTo(q("[data-window]"), { clipPath: winFrom }, { clipPath: winTo, duration: 1.6, ease: "expo.inOut" }, 0)
-        .from(q("[data-window] img"), { scale: 1.35, duration: 2.2 }, 0.1)
+        // масштаб фото целиком у GSAP: в CSS его нет (CLAUDE.md, «GSAP: кому принадлежит свойство»)
+        .fromTo(q("[data-window] img"), { scale: 1.35 }, { scale: desktop ? 1.18 : 1.08, duration: 2.2 }, 0.1)
         .from(q("[data-line]"), { yPercent: 110, duration: 1.4, stagger: 0.1 }, 0.35)
         .from(q("[data-fade]"), { autoAlpha: 0, y: 24, duration: 1.1, stagger: 0.08 }, 0.8);
 
@@ -68,19 +69,15 @@ export function Hero(p: Props) {
         <div className="relative flex h-svh min-h-[620px] flex-col overflow-hidden lg:sticky lg:top-0 lg:min-h-[720px]">
           {/* Окно с фото */}
           <div data-window className="absolute inset-0 [clip-path:inset(0%)] lg:[clip-path:inset(20%_5%_12%_56%)]">
-            <Picture media={p.mobile ?? p.desktop} alt="" priority sizes="100vw" className="absolute inset-0 lg:hidden" imgClassName="scale-[1.12]" />
-            <Picture media={p.desktop} alt="" priority sizes="100vw" className="absolute inset-0 max-lg:hidden" imgClassName="scale-[1.18]" />
+            <Picture media={p.mobile ?? p.desktop} alt="" priority sizes="100vw" className="absolute inset-0 lg:hidden" />
+            <Picture media={p.desktop} alt="" priority sizes="100vw" className="absolute inset-0 max-lg:hidden" />
             <div className="absolute inset-0 bg-gradient-to-t from-stage via-stage/55 to-stage/30 lg:from-stage/80 lg:via-transparent lg:to-transparent" />
             <div data-shade className="absolute inset-0 bg-stage/45 opacity-0 max-lg:hidden" />
           </div>
 
           <div className="gutter relative z-10 flex flex-1 flex-col justify-end pb-6 pt-[calc(var(--header-h)+1.5rem)] lg:pb-10">
             <div data-title>
-              <p data-fade data-reveal className="t-label mb-6 flex items-center gap-2 opacity-80 lg:mb-8">
-                <span className="relative inline-flex size-2">
-                  <span className="absolute inset-0 animate-ping rounded-full bg-ok opacity-60" />
-                  <span className="relative size-2 rounded-full bg-ok" />
-                </span>
+              <p data-fade data-reveal className="t-label mb-6 opacity-80 lg:mb-8">
                 {p.kicker}
               </p>
 

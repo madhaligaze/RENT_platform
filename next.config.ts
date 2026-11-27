@@ -6,7 +6,7 @@ const nextConfig: NextConfig = {
   output: "standalone",
   experimental: {
     serverActions: { bodySizeLimit: "1mb" },
-    // Корневой layout лежит под динамическим [lang] — общий 404 для несуществующих адресов.
+    // Корневой layout лежит под динамическим [lang] - общий 404 для несуществующих адресов.
     globalNotFound: true,
   },
   turbopack: {

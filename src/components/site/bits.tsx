@@ -4,11 +4,15 @@ import { formatDate, formatMoney, formatNumber } from "@/shared/format";
 import { monthlyTotal, pricePerM2, type CardView, type PropertyStatus } from "@/shared/contract";
 import { cn } from "@/shared/cn";
 
-const statusColor: Record<PropertyStatus, string> = {
-  available: "var(--color-ok)",
-  reserved: "var(--color-wait)",
-  rented: "var(--color-off)",
-  hidden: "var(--color-off)",
+/**
+ * Статус - словом, без цветной точки (правило в CLAUDE.md): «Свободно» жирнее,
+ * бронь - обычным весом с датой, «Сдано» - приглушённо.
+ */
+const statusTone: Record<PropertyStatus, string> = {
+  available: "font-semibold",
+  reserved: "font-normal",
+  rented: "font-normal opacity-50",
+  hidden: "font-normal opacity-50",
 };
 
 export function StatusBadge({
@@ -27,23 +31,12 @@ export function StatusBadge({
   const label =
     status === "reserved" && availableFrom ? `${dict.from} ${formatDate(availableFrom, locale)}` : dict[status];
   return (
-    <span className={cn("t-label inline-flex items-center gap-2", className)}>
-      <span className="relative inline-flex size-2">
-        {status === "available" && (
-          <span
-            className="absolute inset-0 animate-ping rounded-full opacity-60"
-            style={{ background: statusColor[status] }}
-          />
-        )}
-        <span className="relative size-2 rounded-full" style={{ background: statusColor[status] }} />
-      </span>
-      {label}
-    </span>
+    <span className={cn("t-label inline-flex items-center", statusTone[status], className)}>{label}</span>
   );
 }
 
 export function CategoryDot({ color, className }: { color: string; className?: string }) {
-  return <span className={cn("inline-block size-2.5 shrink-0 rounded-full", className)} style={{ background: color }} />;
+  return <span className={cn("inline-block size-2.5 shrink-0", className)} style={{ background: color }} />;
 }
 
 /** Цена: главная строка + пояснение. Для «за м²» показываем и итог в месяц. */

@@ -27,7 +27,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const title = tr(site.seo.title, locale);
   return {
     metadataBase: new URL(process.env.SITE_URL ?? "http://localhost:3000"),
-    title: { default: `${site.brand.name} — ${title}`, template: `%s — ${site.brand.name}` },
+    title: { default: `${site.brand.name} - ${title}`, template: `%s - ${site.brand.name}` },
     description: tr(site.seo.description, locale),
     alternates: {
       canonical: `/${locale}`,
@@ -42,7 +42,7 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-/** Шапка, футер и форма заявки зависят от настроек из БД — поэтому внутри Suspense. */
+/** Шапка, футер и форма заявки зависят от настроек из БД - поэтому внутри Suspense. */
 async function SiteFrame({ children }: { children: React.ReactNode }) {
   const [site, dict, locale] = await Promise.all([getSite(), getDictionary(), getLocale()]);
   return (

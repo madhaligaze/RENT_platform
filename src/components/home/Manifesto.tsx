@@ -33,7 +33,8 @@ export function Manifesto({ title, text }: { title: string; text: string }) {
       });
       return () => split.revert();
     },
-    { scope: root },
+    // текст под SplitText не обновляется на месте - при смене языка заголовок пересоздаётся (key ниже)
+    { scope: root, dependencies: [title] },
   );
 
   return (
@@ -41,7 +42,7 @@ export function Manifesto({ title, text }: { title: string; text: string }) {
       <div className="grid gap-10 lg:grid-cols-12">
         <span className="t-label opacity-50 lg:col-span-2 lg:pt-4">ORYN / 01</span>
         <div className="lg:col-span-10">
-          <h2 data-words data-reveal className="t-h1 text-balance">
+          <h2 key={title} data-words data-reveal className="t-h1 text-balance">
             {title}
           </h2>
           <p data-sub data-reveal className="t-lead mt-10 max-w-[46ch] text-ink-2 lg:ml-[20%] lg:mt-16">

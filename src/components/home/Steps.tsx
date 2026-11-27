@@ -10,7 +10,7 @@ export function Steps({ title, steps }: { title: string; steps: { title: string;
         <Reveal as="ol" className="lg:col-span-8">
           {steps.map((s, i) => (
             <li key={i} data-stagger className="grid grid-cols-[auto_1fr] gap-x-5 gap-y-2 border-t border-line py-7 first:border-t-0 first:pt-0 md:grid-cols-[auto_1fr_1.2fr] md:gap-x-10 lg:py-9">
-              <span className="t-label grid size-12 place-items-center rounded-full bg-ink text-concrete lg:size-14">
+              <span className="t-label grid size-12 place-items-center bg-ink text-concrete lg:size-14">
                 {String(i + 1).padStart(2, "0")}
               </span>
               <h3 className="t-h3 self-center">{s.title}</h3>

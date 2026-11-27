@@ -8,7 +8,7 @@ type Props = {
   as?: ElementType;
   className?: string;
   delay?: number;
-  /** true — анимация сразу при загрузке (первый экран), иначе — при появлении в зоне видимости. */
+  /** true - анимация сразу при загрузке (первый экран), иначе - при появлении в зоне видимости. */
   immediate?: boolean;
   id?: string;
 };
@@ -16,6 +16,8 @@ type Props = {
 /** Текст выезжает построчно из-под маски. Строки пересчитываются при ресайзе и загрузке шрифтов. */
 export function RevealText({ children, as: Tag = "div", className, delay = 0, immediate = false, id }: Props) {
   const ref = useRef<HTMLElement>(null);
+  // SplitText переписывает DOM надписи: при смене текста (например, языка) элемент пересоздаётся.
+  const textKey = typeof children === "string" ? children : undefined;
 
   useGSAP(
     () => {
@@ -43,17 +45,17 @@ export function RevealText({ children, as: Tag = "div", className, delay = 0, im
       });
       return () => split.revert();
     },
-    { scope: ref },
+    { scope: ref, dependencies: [textKey] },
   );
 
   return (
-    <Tag ref={ref} data-reveal className={className} id={id}>
+    <Tag key={textKey} ref={ref} data-reveal className={className} id={id}>
       {children}
     </Tag>
   );
 }
 
-/** Блок мягко поднимается и проявляется. Дочерние [data-stagger] — по очереди. */
+/** Блок мягко поднимается и проявляется. Дочерние [data-stagger] - по очереди. */
 export function Reveal({
   children,
   as: Tag = "div",

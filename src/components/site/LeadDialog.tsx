@@ -79,7 +79,7 @@ export function LeadProvider({
             data-lenis-prevent
             className="on-stage absolute inset-x-0 bottom-0 max-h-[92svh] overflow-y-auto rounded-t-3xl bg-stage px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-5 text-white md:inset-y-0 md:left-auto md:right-0 md:max-h-none md:w-[min(560px,100vw)] md:rounded-none md:px-10 md:pt-8"
           >
-            <div className="mx-auto mb-4 h-1 w-10 rounded-full bg-white/25 md:hidden" />
+            <div className="mx-auto mb-4 h-1 w-10 bg-white/25 md:hidden" />
             <div className="flex items-start justify-between gap-6">
               <div>
                 {target?.label && <p className="t-label mb-3 opacity-60">{target.label}</p>}

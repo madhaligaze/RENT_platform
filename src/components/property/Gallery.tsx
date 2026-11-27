@@ -49,11 +49,11 @@ export function Gallery({
         <div ref={strip} onScroll={onScroll} className="no-scrollbar flex snap-x snap-mandatory overflow-x-auto">
           {photos.map((m, i) => (
             <button key={m.id} type="button" onClick={() => setOpen(i)} className="relative aspect-[4/3] w-full shrink-0 snap-center" data-tile>
-              <Picture media={m} alt={`${title} — ${i + 1}`} priority={i === 0} sizes="100vw" className="absolute inset-0" />
+              <Picture media={m} alt={`${title} - ${i + 1}`} priority={i === 0} sizes="100vw" className="absolute inset-0" />
             </button>
           ))}
         </div>
-        <span className="t-label t-num absolute bottom-3 right-3 rounded-full bg-stage/70 px-3 py-1.5 text-white backdrop-blur">
+        <span className="t-label t-num absolute bottom-3 right-3 bg-stage/70 px-3 py-1.5 text-white backdrop-blur">
           {slide + 1} / {photos.length}
         </span>
       </div>
@@ -70,14 +70,14 @@ export function Gallery({
           >
             <Picture
               media={m}
-              alt={`${title} — ${i + 1}`}
+              alt={`${title} - ${i + 1}`}
               priority={i === 0}
               sizes={i === 0 ? "66vw" : "33vw"}
               className="absolute inset-0"
               imgClassName="transition-transform duration-[1.4s] ease-[var(--ease-out-quint)] group-hover:scale-[1.04]"
             />
             {i === 2 && rest > 0 && (
-              <span className="t-label absolute bottom-4 right-4 rounded-full bg-paper px-4 py-2.5 text-ink">
+              <span className="t-label absolute bottom-4 right-4 bg-paper px-4 py-2.5 text-ink">
                 {labels.all} · {photos.length}
               </span>
             )}
@@ -167,7 +167,7 @@ function Lightbox({
             src={m.src}
             srcSet={m.srcSet}
             sizes="100vw"
-            alt={`${title} — ${i + 1}`}
+            alt={`${title} - ${i + 1}`}
             className="absolute inset-0 h-full w-full object-contain"
           />
         </div>

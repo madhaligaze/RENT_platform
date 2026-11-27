@@ -36,7 +36,7 @@ export default async function HomePage() {
       ink: t.ink,
       count: items.length,
       area: formatArea(items.reduce((s, p) => s + p.area, 0), locale),
-      price: prices.length ? `${dict.catalog.from} ${formatNumber(Math.min(...prices), locale)} ${dict.units.perM2}` : "—",
+      price: prices.length ? `${dict.catalog.from} ${formatNumber(Math.min(...prices), locale)} ${dict.units.perM2}` : "-",
       href: `${base}?type=${t.slug}`,
     };
   });

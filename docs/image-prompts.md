@@ -4,13 +4,13 @@
 
 ## Как сохранять
 
-Кладите файлы в `backend/seed/images/` с именами из списка (`hero-desktop.jpg`, `obj-01-a.jpg` …). Формат jpg/png/webp — любой, скрипт наполнения сам пережмёт.
+Кладите файлы в `backend/seed/images/` с именами из списка (`hero-desktop.jpg`, `obj-01-a.jpg` …). Формат jpg/png/webp - любой, скрипт наполнения сам пережмёт.
 
-## Общий стиль — добавляйте к каждому промпту
+## Общий стиль - добавляйте к каждому промпту
 
 > editorial architectural photography, Almaty Kazakhstan, soft overcast daylight, muted concrete and warm grey tones, natural colors, medium format camera, 35mm lens, straight verticals, high detail, no text, no logos, no watermarks, photorealistic
 
-Люди — максимум 1–2 человека вдали, без лиц крупным планом.
+Люди - максимум 1–2 человека вдали, без лиц крупным планом.
 
 ---
 
@@ -30,7 +30,7 @@
 | `cat-retail.jpg` | 4:5 | empty street retail space on ground floor, large shop windows facing a tree-lined avenue, white walls, ready for fit-out |
 | `cat-industrial.jpg` | 4:5 | clean empty production hall with overhead crane beam, steel structure, concrete floor, high windows |
 
-## Объекты (по 3 кадра на объект: a — общий, b — интерьер, c — деталь/вид)
+## Объекты (по 3 кадра на объект: a - общий, b - интерьер, c - деталь/вид)
 
 | объект | файлы | промпт |
 |---|---|---|

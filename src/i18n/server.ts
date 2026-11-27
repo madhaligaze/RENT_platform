@@ -10,7 +10,7 @@ const dictionaries = { ru, kz, en };
 /** Язык текущей страницы витрины (корневой параметр [lang]). */
 export async function getLocale(): Promise<Locale> {
   const value = await lang();
-  if (value === undefined) return defaultLocale; // корневой layout админки — без [lang]
+  if (value === undefined) return defaultLocale; // корневой layout админки - без [lang]
   if (!isLocale(value)) notFound();
   return value;
 }

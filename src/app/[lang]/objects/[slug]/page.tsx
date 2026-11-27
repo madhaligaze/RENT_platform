@@ -186,7 +186,7 @@ async function PropertyContent({ params }: Pick<PageProps<"/[lang]/objects/[slug
               <h2 className="t-label mb-5 opacity-60">{dict.property.amenities}</h2>
               <ul className="flex flex-wrap gap-2">
                 {p.amenities.map((a) => (
-                  <li key={a.ru} data-stagger className="rounded-full border border-line px-4 py-2">
+                  <li key={a.ru} data-stagger className="border border-line px-4 py-2">
                     {tr(a, locale)}
                   </li>
                 ))}

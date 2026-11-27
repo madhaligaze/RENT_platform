@@ -55,11 +55,7 @@ export function LeadForm({
   if (sent) {
     return (
       <div ref={okRef} className={cn("flex flex-col items-start gap-4", tone === "stage" ? "text-white" : "text-ink")} role="status">
-        <span className="grid size-14 place-items-center rounded-full bg-ok text-ink">
-          <svg viewBox="0 0 24 24" className="size-6" fill="none" aria-hidden>
-            <path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" strokeWidth="2" />
-          </svg>
-        </span>
+        {/* успех - словом и движением (поднимается построчно), без зелёного кружка */}
         <p className="t-h2">{dict.success}</p>
         <p className="opacity-70">{dict.successText}</p>
         <button type="button" onClick={() => setDismissed(state)} className="pill pill-line mt-2">

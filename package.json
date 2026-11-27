@@ -17,10 +17,11 @@
     "start": "next start --port 3000",
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
-    "check:all": "node scripts/sync-shared.mjs --check && pnpm typecheck && pnpm --dir admin typecheck && pnpm --dir backend typecheck",
+    "check:all": "node scripts/sync-shared.mjs --check && node scripts/no-em-dash.mjs && pnpm typecheck && pnpm --dir admin typecheck && pnpm --dir backend typecheck",
     "sync:shared": "node scripts/sync-shared.mjs",
     "publish:admin": "node scripts/publish.mjs admin",
-    "publish:backend": "node scripts/publish.mjs backend"
+    "publish:backend": "node scripts/publish.mjs backend",
+    "check:dash": "node scripts/no-em-dash.mjs"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

@@ -15,7 +15,7 @@ RUN pnpm build
 
 FROM node:22-slim AS run
 WORKDIR /app
-# :: — чтобы бэкенд достучался до вебхука по внутренней сети Railway (IPv6)
+# :: - чтобы бэкенд достучался до вебхука по внутренней сети Railway (IPv6)
 ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PORT=3000 HOSTNAME=::
 RUN groupadd -r app && useradd -r -g app app
 COPY --from=build --chown=app:app /app/.next/standalone ./

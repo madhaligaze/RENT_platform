@@ -24,7 +24,7 @@ const ALMATY: [number, number] = [76.93, 43.25];
 
 /**
  * Карта MapLibre на бесплатных тайлах OpenFreeMap (без ключей).
- * Грузится только когда блок попадает в зону видимости — не тормозит первый экран на телефоне.
+ * Грузится только когда блок попадает в зону видимости - не тормозит первый экран на телефоне.
  */
 export function MapView({
   points,
@@ -94,7 +94,7 @@ export function MapView({
     };
   }, []);
 
-  // Маркеры — «таблетки» с кодом объекта в цвете категории.
+  // Маркеры - «таблетки» с кодом объекта в цвете категории.
   useEffect(() => {
     const m = map.current;
     if (!ready || !m) return;
@@ -108,12 +108,12 @@ export function MapView({
         const el = document.createElement(p.href && !onSelect ? "a" : "button");
         if (el instanceof HTMLAnchorElement && p.href) el.href = p.href;
         el.className =
-          "font-mono text-[11px] tracking-wider uppercase rounded-full px-2.5 py-1.5 shadow-[0_6px_20px_-8px_rgba(0,0,0,.5)] transition-transform duration-300 hover:scale-110 whitespace-nowrap";
+          "font-mono text-[11px] tracking-wider uppercase px-2.5 py-1.5 shadow-[0_6px_20px_-8px_rgba(0,0,0,.5)] transition-transform duration-300 hover:scale-110 whitespace-nowrap";
         el.style.background = p.color;
         el.style.color = p.ink;
         if (p.muted) el.style.opacity = "0.55";
         el.textContent = p.label;
-        el.setAttribute("aria-label", p.title ? `${p.label} — ${p.title}` : p.label);
+        el.setAttribute("aria-label", p.title ? `${p.label} - ${p.title}` : p.label);
         if (onSelect) el.addEventListener("click", () => onSelect(p.id));
         const marker = new ml.Marker({ element: el }).setLngLat([p.lng, p.lat]).addTo(m);
         if (p.title && !onSelect) {

@@ -4,7 +4,7 @@ import { cn } from "../cn";
 
 /**
  * Адаптивная картинка из хранилища: srcset webp-вариантов, подложка из среднего цвета и размытого превью.
- * Без next/image — файлы уже нарезаны при загрузке и отдаются с CDN R2.
+ * Без next/image - файлы уже нарезаны при загрузке и отдаются с CDN R2.
  */
 export function Picture({
   media,
@@ -23,7 +23,7 @@ export function Picture({
   priority?: boolean;
   style?: CSSProperties;
 }) {
-  // Позиционирование задаёт вызывающий; без него — relative, чтобы img встал внутрь.
+  // Позиционирование задаёт вызывающий; без него - relative, чтобы img встал внутрь.
   const positioned = /\b(absolute|fixed|sticky)\b/.test(className ?? "");
   if (!media) {
     return <div className={cn("bg-concrete-deep", !positioned && "relative", className)} style={style} aria-hidden />;

@@ -2,23 +2,14 @@
 @import "tailwindcss" source("../");
 @import "../shared/styles/tokens.css";
 
-/* Витрина: типографика, кнопки, моушн. Базовые токены — в packages/core/styles/tokens.css. */
-
-/* Lenis */
-html.lenis,
-html.lenis body {
-  height: auto;
-}
-.lenis.lenis-smooth [data-lenis-prevent] {
-  overscroll-behavior: contain;
-}
+/* Витрина: типографика, кнопки, моушн. Базовые токены - в packages/core/styles/tokens.css. */
 
 @layer components {
   .gutter {
     padding-inline: var(--gutter);
   }
 
-  /* Типографика: крупный кегль, лёгкий вес, плотный трекинг — масштаб важнее жирности. */
+  /* Типографика: крупный кегль, лёгкий вес, плотный трекинг - масштаб важнее жирности. */
   .t-display {
     font-weight: 300;
     font-size: clamp(3.4rem, 12.5vw, 14rem);
@@ -58,7 +49,8 @@ html.lenis body {
     gap: 0.5rem;
     height: 3rem;
     padding-inline: 1.25rem;
-    border-radius: 999px;
+    /* прямоугольник: «пилюля на каждой кнопке» - нейрослоп (CLAUDE.md) */
+    border-radius: 0;
     font-size: 0.95rem;
     font-weight: 500;
     letter-spacing: -0.01em;
@@ -127,22 +119,33 @@ html.lenis body {
   }
 }
 
-/* Липкие панели встают под шапку и поднимаются, когда шапка прячется при скролле вниз. */
-.sticky-under-header {
-  top: var(--header-h);
-  transition: top 0.5s var(--ease-out-quint);
-}
-html[data-header="hidden"] .sticky-under-header {
-  top: 0;
-}
+@layer base {
+  /* Lenis */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
 
-/* Пока JS не запустил анимации — не показываем «прыгающий» контент. */
-html.js [data-reveal] {
-  visibility: hidden;
-}
-html.js.reduced [data-reveal],
-html.no-anim [data-reveal] {
-  visibility: visible;
+  /* Липкие панели встают под шапку и поднимаются, когда шапка прячется при скролле вниз. */
+  .sticky-under-header {
+    top: var(--header-h);
+    transition: top 0.5s var(--ease-out-quint);
+  }
+  html[data-header="hidden"] .sticky-under-header {
+    top: 0;
+  }
+
+  /* Пока JS не запустил анимации - не показываем «прыгающий» контент. */
+  html.js [data-reveal] {
+    visibility: hidden;
+  }
+  html.js.reduced [data-reveal],
+  html.no-anim [data-reveal] {
+    visibility: visible;
+  }
 }
 
 @keyframes loading {
