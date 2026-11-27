@@ -6,7 +6,6 @@ import { tr, type Locale } from "@/shared/i18n";
 import { monthlyTotal, type CardView, type DistrictView, type TypeView } from "@/shared/contract";
 import { cn } from "@/shared/cn";
 import { PropertyCard, type CardDict } from "../site/PropertyCard";
-import { CategoryDot } from "../site/bits";
 import { MapView, type MapPoint } from "../site/MapView";
 import { useLead } from "../site/LeadDialog";
 import { Flip, gsap, prefersReducedMotion } from "../motion/gsap";
@@ -148,7 +147,6 @@ export function CatalogClient({
       </Chip>
       {types.map((t) => (
         <Chip key={t.slug} on={f.type === t.slug} onClick={() => update({ type: f.type === t.slug ? "" : t.slug })}>
-          <CategoryDot color={t.color} />
           {tr(t.plural, locale)}
         </Chip>
       ))}
@@ -283,7 +281,7 @@ export function CatalogClient({
               {dict.catalog.reset}
             </button>
             <button type="button" onClick={() => setSheet(false)} className="pill pill-ink h-14!">
-              {dict.catalog.show} · {list.length}
+              {dict.catalog.show} <span className="t-num">{list.length}</span>
             </button>
           </div>
         </FilterSheet>

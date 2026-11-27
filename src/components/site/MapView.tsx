@@ -113,7 +113,7 @@ export function MapView({
         el.style.color = p.ink;
         if (p.muted) el.style.opacity = "0.55";
         el.textContent = p.label;
-        el.setAttribute("aria-label", p.title ? `${p.label} - ${p.title}` : p.label);
+        el.setAttribute("aria-label", p.title ? `${p.label} ${p.title}` : p.label);
         if (onSelect) el.addEventListener("click", () => onSelect(p.id));
         const marker = new ml.Marker({ element: el }).setLngLat([p.lng, p.lat]).addTo(m);
         if (p.title && !onSelect) {

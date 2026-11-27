@@ -18,7 +18,7 @@ export function PlanViewer({ plans, title, closeLabel }: { plans: MediaView[]; t
             className="group relative overflow-hidden border border-line bg-paper"
             style={{ aspectRatio: `${p.w} / ${p.h}` }}
           >
-            <Picture media={p} alt={`${title} - ${i + 1}`} sizes="(min-width: 1024px) 30vw, 100vw" className="absolute inset-0" imgClassName="object-contain! transition-transform duration-700 group-hover:scale-[1.03]" />
+            <Picture media={p} alt={`${title} ${i + 1}`} sizes="(min-width: 1024px) 30vw, 100vw" className="absolute inset-0" imgClassName="object-contain! transition-transform duration-700 group-hover:scale-[1.03]" />
           </button>
         ))}
       </div>

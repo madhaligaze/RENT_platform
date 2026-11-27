@@ -9,7 +9,7 @@ import type { Dictionary } from "@/i18n/dictionaries/ru";
 import { formatArea, formatDate, formatNumber } from "@/shared/format";
 import { fillTemplate } from "@/shared/contact";
 import { monthlyTotal, type PropertyView, type TypeView } from "@/shared/contract";
-import { CategoryDot, PriceBlock, StatusBadge } from "@/components/site/bits";
+import { PriceBlock, StatusBadge } from "@/components/site/bits";
 import { PropertyCard, highlightValues } from "@/components/site/PropertyCard";
 import { MapView } from "@/components/site/MapView";
 import { Gallery } from "@/components/property/Gallery";
@@ -21,7 +21,8 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/objects/[s
   const { slug } = await params;
   const [p, locale] = await Promise.all([getProperty(slug), getLocale()]);
   if (!p) return { title: "404", robots: { index: false } };
-  const title = tr(p.seoTitle, locale) || `${tr(p.title, locale)} · ${p.code}`;
+  // Вкладка называет помещение и ничего больше: без бренда и разделителей.
+  const title = tr(p.seoTitle, locale) || tr(p.title, locale);
   const description = tr(p.seoDescription, locale) || tr(p.summary, locale);
   return {
     title,
@@ -115,7 +116,7 @@ async function PropertyContent({ params }: Pick<PageProps<"/[lang]/objects/[slug
 
   const actionProps = {
     propertyId: p.id,
-    label: `${p.code} · ${title}`,
+    label: `${title} (${p.code})`,
     phone: site.contacts.phone,
     whatsapp: site.contacts.whatsapp,
     whatsappText: waText,
@@ -133,8 +134,7 @@ async function PropertyContent({ params }: Pick<PageProps<"/[lang]/objects/[slug
               {dict.property.back}
             </Link>
             <span>/</span>
-            <Link href={`/${locale}/objects?type=${type?.slug ?? ""}`} className="flex items-center gap-2 hover:opacity-60">
-              <CategoryDot color={type?.color ?? "#888"} />
+            <Link href={`/${locale}/objects?type=${type?.slug ?? ""}`} className="hover:opacity-60">
               {tr(type?.plural, locale)}
             </Link>
             <span>/</span>

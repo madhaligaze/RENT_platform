@@ -96,8 +96,7 @@ export function Board({
                 style={{ ["--cat" as string]: r.color, ["--cat-ink" as string]: r.ink }}
               >
                 <span className="absolute inset-0 origin-bottom scale-y-0 bg-[var(--cat)] transition-transform duration-500 ease-[var(--ease-out-quint)] group-hover:scale-y-100" />
-                <span className="relative flex items-center gap-4 transition-colors duration-500 group-hover:text-[var(--cat-ink)] md:col-span-5">
-                  <span className="size-3 bg-[var(--cat)] ring-1 ring-ink/10 transition-colors group-hover:bg-[var(--cat-ink)]" />
+                <span className="relative flex items-center transition-colors duration-500 group-hover:text-[var(--cat-ink)] md:col-span-5">
                   <span className="text-[1.7rem] font-light leading-none tracking-[-0.045em] md:text-[2.6rem]">{r.name}</span>
                 </span>
                 <span className="t-num relative row-span-2 justify-self-end text-right transition-colors duration-500 group-hover:text-[var(--cat-ink)] md:col-span-2 md:row-span-1 md:justify-self-start md:text-left">

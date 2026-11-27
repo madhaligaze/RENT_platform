@@ -27,7 +27,8 @@ export async function generateMetadata(): Promise<Metadata> {
   const title = tr(site.seo.title, locale);
   return {
     metadataBase: new URL(process.env.SITE_URL ?? "http://localhost:3000"),
-    title: { default: `${site.brand.name} - ${title}`, template: `%s - ${site.brand.name}` },
+    // Вкладка без разделителей: главная - описанием, остальные страницы - своим названием.
+    title: { default: title, template: "%s" },
     description: tr(site.seo.description, locale),
     alternates: {
       canonical: `/${locale}`,

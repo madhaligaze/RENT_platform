@@ -71,7 +71,7 @@ export default async function HomePage() {
         color: t?.color ?? "#141413",
         ink: t?.ink ?? "#fff",
         title: tr(p.title, locale),
-        sub: `${formatArea(p.area, locale)} · ${dict.status[p.status]}`,
+        sub: `${formatArea(p.area, locale)}, ${dict.status[p.status].toLowerCase()}`,
         href: `${base}/${p.slug}`,
         muted: p.status === "rented",
       };

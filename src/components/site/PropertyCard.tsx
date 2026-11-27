@@ -5,7 +5,7 @@ import { formatArea, formatNumber } from "@/shared/format";
 import type { CardView, TypeView } from "@/shared/contract";
 import { cn } from "@/shared/cn";
 import { Picture } from "@/shared/ui/Picture";
-import { CategoryDot, PriceBlock, StatusBadge } from "./bits";
+import { PriceBlock, StatusBadge } from "./bits";
 
 export type CardDict = Pick<Dictionary, "status" | "price" | "units" | "property">;
 
@@ -86,10 +86,9 @@ export function PropertyCard({
       </div>
 
       <div className={cn("pt-4", variant === "stage" ? "text-white" : "text-ink")}>
-        <div className="t-label flex items-center gap-2 opacity-70">
-          <CategoryDot color={type?.color ?? "#888"} />
+        <div className="t-label flex flex-wrap gap-x-4 opacity-70">
           <span>{tr(type?.name, locale)}</span>
-          {p.district && <span>· {tr(p.district.name, locale)}</span>}
+          {p.district && <span>{tr(p.district.name, locale)}</span>}
         </div>
         <h3 className="t-h3 mt-2 text-balance">{title}</h3>
         <div

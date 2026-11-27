@@ -49,7 +49,7 @@ export function Gallery({
         <div ref={strip} onScroll={onScroll} className="no-scrollbar flex snap-x snap-mandatory overflow-x-auto">
           {photos.map((m, i) => (
             <button key={m.id} type="button" onClick={() => setOpen(i)} className="relative aspect-[4/3] w-full shrink-0 snap-center" data-tile>
-              <Picture media={m} alt={`${title} - ${i + 1}`} priority={i === 0} sizes="100vw" className="absolute inset-0" />
+              <Picture media={m} alt={`${title} ${i + 1}`} priority={i === 0} sizes="100vw" className="absolute inset-0" />
             </button>
           ))}
         </div>
@@ -70,7 +70,7 @@ export function Gallery({
           >
             <Picture
               media={m}
-              alt={`${title} - ${i + 1}`}
+              alt={`${title} ${i + 1}`}
               priority={i === 0}
               sizes={i === 0 ? "66vw" : "33vw"}
               className="absolute inset-0"
@@ -78,7 +78,7 @@ export function Gallery({
             />
             {i === 2 && rest > 0 && (
               <span className="t-label absolute bottom-4 right-4 bg-paper px-4 py-2.5 text-ink">
-                {labels.all} · {photos.length}
+                {labels.all} <span className="t-num">{photos.length}</span>
               </span>
             )}
           </button>
@@ -167,7 +167,7 @@ function Lightbox({
             src={m.src}
             srcSet={m.srcSet}
             sizes="100vw"
-            alt={`${title} - ${i + 1}`}
+            alt={`${title} ${i + 1}`}
             className="absolute inset-0 h-full w-full object-contain"
           />
         </div>

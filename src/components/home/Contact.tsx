@@ -29,8 +29,9 @@ export function Contact({ site, dict, locale }: { site: SiteSettings; dict: Dict
                 {c.email}
               </a>
             </div>
-            <p data-stagger className="t-label opacity-50">
-              {tr(c.hours, locale)} · {tr(c.address, locale)}
+            <p data-stagger className="t-label flex flex-col gap-1 opacity-50">
+              <span>{tr(c.hours, locale)}</span>
+              <span>{tr(c.address, locale)}</span>
             </p>
           </Reveal>
         </div>

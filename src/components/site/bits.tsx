@@ -35,10 +35,6 @@ export function StatusBadge({
   );
 }
 
-export function CategoryDot({ color, className }: { color: string; className?: string }) {
-  return <span className={cn("inline-block size-2.5 shrink-0", className)} style={{ background: color }} />;
-}
-
 /** Цена: главная строка + пояснение. Для «за м²» показываем и итог в месяц. */
 export function PriceBlock({
   p,
