@@ -40,9 +40,13 @@ if (!remotes.includes(t.remote)) {
 
 step(`выделяю историю ${dir}/`);
 const branch = `publish/${dir}`;
+// Ветку пересоздаём: выделение детерминировано, обычный пуш остаётся fast-forward.
+if (git("branch", "--list", branch)) git("branch", "-D", branch);
 const sha = git("subtree", "split", `--prefix=${dir}`, "-b", branch);
 console.log(`  коммит ${sha.slice(0, 7)}`);
 
-step(`отправляю в ${t.url} (main)`);
-execFileSync("git", ["push", t.remote, `${branch}:main`], { cwd: root, stdio: "inherit" });
+// --force — только после переписывания истории основного репозитория.
+const force = process.argv.includes("--force");
+step(`отправляю в ${t.url} (main)${force ? " — с перезаписью истории" : ""}`);
+execFileSync("git", ["push", ...(force ? ["--force-with-lease"] : []), t.remote, `${branch}:main`], { cwd: root, stdio: "inherit" });
 console.log(`\n✓ ${dir}/ опубликован. Railway пересоберёт сервис из ${t.url}`);
