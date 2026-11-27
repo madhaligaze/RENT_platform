@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useRef } from "react";
 import type { Locale } from "@/shared/i18n";
 import type { CardView, TypeView } from "@/shared/contract";
-import { cn } from "@/shared/cn";
 import { PropertyCard, type CardDict } from "../site/PropertyCard";
 import { Arrow } from "../site/bits";
 import { gsap, useGSAP, isFinePointer, prefersReducedMotion } from "../motion/gsap";
@@ -46,28 +45,17 @@ export function Featured({
           invalidateOnRefresh: true,
         },
       });
-      // Карточки слегка «плывут» с разной скоростью - живая плёнка.
-      el.querySelectorAll<HTMLElement>("[data-drift]").forEach((card, i) => {
-        gsap.fromTo(
-          card,
-          { y: i % 2 ? 60 : -30 },
-          {
-            y: i % 2 ? -30 : 50,
-            ease: "none",
-            scrollTrigger: { trigger: el, start: "top top", end: () => `+=${distance()}`, scrub: true },
-          },
-        );
-      });
     },
     { scope: root },
   );
 
   if (!items.length) return null;
   const typeOf = (id: number) => types.find((t) => t.id === id);
-  const aspects = ["lg:w-[34vw]", "lg:w-[28vw]", "lg:w-[38vw]", "lg:w-[30vw]"];
 
   return (
-    <section ref={root} data-tone="stage" className="on-stage relative overflow-hidden bg-stage py-20 text-white lg:flex lg:h-svh lg:flex-col lg:justify-center lg:py-0">
+    // Закреплённый блок занимает ровно экран: сверху отступ под шапку, а ширина карточек считается
+    // от высоты окна (фото 4:3 + подписи ≈ 29rem), чтобы заголовок и подписи влезали и на низком ноутбуке.
+    <section ref={root} data-tone="stage" className="on-stage relative overflow-hidden bg-stage py-20 text-white lg:flex lg:h-svh lg:flex-col lg:justify-center lg:py-0 lg:pt-[var(--header-h)]">
       <div className="gutter mb-10 flex items-end justify-between gap-6 lg:mb-12">
         <h2 className="t-h2" data-reveal>
           {labels.title}
@@ -81,8 +69,8 @@ export function Featured({
         ref={track}
         className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto px-[var(--gutter)] pb-2 lg:snap-none lg:gap-6 lg:overflow-visible lg:pb-0"
       >
-        {items.map((p, i) => (
-          <div key={p.id} data-drift className={cn("w-[82vw] shrink-0 snap-start sm:w-[46vw]", aspects[i % aspects.length])}>
+        {items.map((p) => (
+          <div key={p.id} className="w-[82vw] shrink-0 snap-start sm:w-[46vw] lg:w-[min(32vw,calc((100svh-29rem)*1.33))]">
             <PropertyCard p={p} type={typeOf(p.typeId)} locale={locale} dict={dict} variant="stage" sizes="(min-width: 1024px) 38vw, 82vw" />
           </div>
         ))}
