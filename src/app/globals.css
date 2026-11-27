@@ -1,0 +1,155 @@
+/* Сканируем только src витрины (в репозитории рядом лежат admin/ и backend/). */
+@import "tailwindcss" source("../");
+@import "../shared/styles/tokens.css";
+
+/* Витрина: типографика, кнопки, моушн. Базовые токены — в packages/core/styles/tokens.css. */
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+@layer components {
+  .gutter {
+    padding-inline: var(--gutter);
+  }
+
+  /* Типографика: крупный кегль, лёгкий вес, плотный трекинг — масштаб важнее жирности. */
+  .t-display {
+    font-weight: 300;
+    font-size: clamp(3.4rem, 12.5vw, 14rem);
+    line-height: 0.86;
+    letter-spacing: -0.06em;
+  }
+  .t-h1 {
+    font-weight: 300;
+    font-size: clamp(2.6rem, 7vw, 7rem);
+    line-height: 0.92;
+    letter-spacing: -0.055em;
+  }
+  .t-h2 {
+    font-weight: 300;
+    font-size: clamp(2.1rem, 4.6vw, 4.5rem);
+    line-height: 0.96;
+    letter-spacing: -0.05em;
+  }
+  .t-h3 {
+    font-weight: 400;
+    font-size: clamp(1.35rem, 2vw, 1.85rem);
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+  }
+  .t-lead {
+    font-weight: 400;
+    font-size: clamp(1.15rem, 1.55vw, 1.5rem);
+    line-height: 1.22;
+    letter-spacing: -0.03em;
+  }
+
+  /* Кнопки-«таблетки»: невысокие на десктопе, крупные под палец на телефоне. */
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    height: 3rem;
+    padding-inline: 1.25rem;
+    border-radius: 999px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    transition:
+      background-color 0.35s var(--ease-out-quint),
+      color 0.35s var(--ease-out-quint),
+      border-color 0.35s var(--ease-out-quint),
+      transform 0.35s var(--ease-out-quint);
+    -webkit-tap-highlight-color: transparent;
+  }
+  @media (min-width: 1024px) {
+    .pill {
+      height: 2.5rem;
+      font-size: 0.9rem;
+    }
+  }
+  .pill:active {
+    transform: scale(0.97);
+  }
+  .pill-ink {
+    background: var(--color-ink);
+    color: var(--color-concrete);
+  }
+  .pill-ink:hover {
+    background: var(--color-stage-3);
+  }
+  .pill-light {
+    background: #fff;
+    color: var(--color-ink);
+  }
+  .pill-light:hover {
+    background: var(--color-paper);
+  }
+  .pill-line {
+    border: 1px solid currentColor;
+  }
+  .pill-line:hover {
+    background: var(--color-ink);
+    border-color: var(--color-ink);
+    color: var(--color-concrete);
+  }
+  .on-stage .pill-line:hover {
+    background: #fff;
+    border-color: #fff;
+    color: var(--color-ink);
+  }
+
+  .hairline {
+    border-color: var(--color-line);
+  }
+  .on-stage .hairline {
+    border-color: var(--color-line-inv);
+  }
+
+
+  /* Маска для построчного появления текста (GSAP двигает .line-inner). */
+  .line-mask {
+    display: block;
+    overflow: clip;
+    overflow-clip-margin: 0.12em;
+    padding-bottom: 0.04em;
+  }
+  .line-inner {
+    display: block;
+  }
+}
+
+/* Липкие панели встают под шапку и поднимаются, когда шапка прячется при скролле вниз. */
+.sticky-under-header {
+  top: var(--header-h);
+  transition: top 0.5s var(--ease-out-quint);
+}
+html[data-header="hidden"] .sticky-under-header {
+  top: 0;
+}
+
+/* Пока JS не запустил анимации — не показываем «прыгающий» контент. */
+html.js [data-reveal] {
+  visibility: hidden;
+}
+html.js.reduced [data-reveal],
+html.no-anim [data-reveal] {
+  visibility: visible;
+}
+
+@keyframes loading {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(300%);
+  }
+}

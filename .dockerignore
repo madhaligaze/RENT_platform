@@ -1,0 +1,14 @@
+# соседние проекты — у них свои репозитории и образы
+admin
+backend
+shared
+docs
+# сборки и данные
+**/node_modules
+**/.next
+.data
+.git
+.env*
+!.env.example
+public/vendor
+*.log
