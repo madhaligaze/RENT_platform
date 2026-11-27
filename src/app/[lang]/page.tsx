@@ -32,8 +32,6 @@ export default async function HomePage() {
     return {
       slug: t.slug,
       name: tr(t.plural, locale),
-      color: t.color,
-      ink: t.ink,
       count: items.length,
       area: formatArea(items.reduce((s, p) => s + p.area, 0), locale),
       price: prices.length ? `${dict.catalog.from} ${formatNumber(Math.min(...prices), locale)} ${dict.units.perM2}` : "-",
@@ -47,8 +45,6 @@ export default async function HomePage() {
     return {
       slug: t.slug,
       title: tr(t.plural, locale),
-      color: t.color,
-      ink: t.ink,
       cover: t.cover,
       count: items.length,
       stat: areas.length
@@ -62,14 +58,11 @@ export default async function HomePage() {
   const points: MapPoint[] = catalog
     .filter((p) => p.lat != null && p.lng != null)
     .map((p) => {
-      const t = types.find((x) => x.id === p.typeId);
       return {
         id: p.id,
         lat: p.lat!,
         lng: p.lng!,
         label: p.code,
-        color: t?.color ?? "#141413",
-        ink: t?.ink ?? "#fff",
         title: tr(p.title, locale),
         sub: `${formatArea(p.area, locale)}, ${dict.status[p.status].toLowerCase()}`,
         href: `${base}/${p.slug}`,

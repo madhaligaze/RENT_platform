@@ -10,8 +10,6 @@ import { gsap, useGSAP, isFinePointer, prefersReducedMotion } from "../motion/gs
 export type Chapter = {
   slug: string;
   title: string;
-  color: string;
-  ink: string;
   cover: MediaView | null;
   count: number;
   stat: string;
@@ -19,7 +17,7 @@ export type Chapter = {
 };
 
 /**
- * Главы категорий: цветные полноэкранные блоки «наезжают» друг на друга (sticky),
+ * Главы категорий: тёмные полноэкранные блоки «наезжают» друг на друга (sticky),
  * предыдущая глава при этом отступает вглубь.
  */
 export function Chapters({ items, labels }: { items: Chapter[]; labels: { title: string; available: string; open: string } }) {
@@ -66,9 +64,8 @@ export function Chapters({ items, labels }: { items: Chapter[]; labels: { title:
         <div key={c.slug} data-chapter className="sticky top-0 h-svh min-h-[560px] overflow-hidden">
           <div
             data-chapter-inner
-            className="relative flex h-full origin-top flex-col"
-            style={{ background: c.color, color: c.ink }}
-            data-tone={c.ink === "#ffffff" ? "stage" : "concrete"}
+            className={`relative flex h-full origin-top flex-col text-white ${i % 2 ? "bg-stage-2" : "bg-stage"}`}
+            data-tone="stage"
           >
             <div className="gutter flex items-center justify-between pt-[calc(var(--header-h)+1rem)]">
               <span className="t-label">{String(i + 1).padStart(2, "0")} / {String(items.length).padStart(2, "0")}</span>
@@ -83,8 +80,7 @@ export function Chapters({ items, labels }: { items: Chapter[]; labels: { title:
                 <p className="t-lead mt-5 opacity-80">{c.stat}</p>
                 <Link
                   href={c.href}
-                  className="pill mt-8 border border-current hover:bg-[var(--chapter-ink)] hover:text-[var(--chapter-bg)]"
-                  style={{ ["--chapter-ink" as string]: c.ink, ["--chapter-bg" as string]: c.color }}
+                  className="pill mt-8 border border-current hover:bg-white hover:text-ink"
                 >
                   {labels.open} <Arrow />
                 </Link>

@@ -124,7 +124,7 @@ async function PropertyContent({ params }: Pick<PageProps<"/[lang]/objects/[slug
   };
 
   return (
-    <article style={{ ["--cat" as string]: type?.color ?? "#888" }}>
+    <article>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
 
       <header className="gutter pb-8 pt-8 lg:pb-12 lg:pt-14">
@@ -228,7 +228,7 @@ async function PropertyContent({ params }: Pick<PageProps<"/[lang]/objects/[slug
               </div>
               <p className="mb-4">{tr(p.address, locale)}</p>
               <MapView
-                points={[{ id: p.id, lat: p.lat, lng: p.lng, label: p.code, color: type?.color ?? "#141413", ink: type?.ink ?? "#fff" }]}
+                points={[{ id: p.id, lat: p.lat, lng: p.lng, label: p.code }]}
                 zoom={14}
                 className="h-[360px] w-full lg:h-[440px]"
               />
@@ -238,7 +238,7 @@ async function PropertyContent({ params }: Pick<PageProps<"/[lang]/objects/[slug
 
         <aside className="lg:col-span-4 lg:col-start-9">
           <div className="sticky-under-header sticky space-y-6 border border-line bg-paper p-6 lg:mt-0 lg:p-8" style={{ top: "calc(var(--header-h) + 1.5rem)" }}>
-            <div className="h-1.5 w-16 bg-[var(--cat)]" />
+            <div className="h-1.5 w-16 bg-ink" />
             <PriceBlock p={p} dict={dict} locale={locale} size="lg" />
             <ul className="t-label space-y-1.5 opacity-60">
               <li>{p.vatIncluded ? dict.price.vat : dict.price.noVat}</li>

@@ -8,8 +8,6 @@ import { Arrow } from "../site/bits";
 export type BoardRow = {
   slug: string;
   name: string;
-  color: string;
-  ink: string;
   count: number;
   area: string;
   price: string;
@@ -93,21 +91,20 @@ export function Board({
               <Link
                 href={r.href}
                 className="group relative grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-1 overflow-hidden border-b border-line py-5 md:grid-cols-12 md:gap-4 md:py-7"
-                style={{ ["--cat" as string]: r.color, ["--cat-ink" as string]: r.ink }}
               >
-                <span className="absolute inset-0 origin-bottom scale-y-0 bg-[var(--cat)] transition-transform duration-500 ease-[var(--ease-out-quint)] group-hover:scale-y-100" />
-                <span className="relative flex items-center transition-colors duration-500 group-hover:text-[var(--cat-ink)] md:col-span-5">
+                <span className="absolute inset-0 origin-bottom scale-y-0 bg-ink transition-transform duration-500 ease-[var(--ease-out-quint)] group-hover:scale-y-100" />
+                <span className="relative flex items-center transition-colors duration-500 group-hover:text-paper md:col-span-5">
                   <span className="text-[1.7rem] font-light leading-none tracking-[-0.045em] md:text-[2.6rem]">{r.name}</span>
                 </span>
-                <span className="t-num relative row-span-2 justify-self-end text-right transition-colors duration-500 group-hover:text-[var(--cat-ink)] md:col-span-2 md:row-span-1 md:justify-self-start md:text-left">
+                <span className="t-num relative row-span-2 justify-self-end text-right transition-colors duration-500 group-hover:text-paper md:col-span-2 md:row-span-1 md:justify-self-start md:text-left">
                   <span data-flap={String(r.count).padStart(2, "0")} className="text-3xl font-light tracking-[-0.04em] md:text-4xl">
                     {String(r.count).padStart(2, "0")}
                   </span>
                 </span>
-                <span data-flap={r.area} className="t-num relative text-sm opacity-70 transition-colors duration-500 group-hover:text-[var(--cat-ink)] md:col-span-2 md:text-xl md:opacity-100">
+                <span data-flap={r.area} className="t-num relative text-sm opacity-70 transition-colors duration-500 group-hover:text-paper md:col-span-2 md:text-xl md:opacity-100">
                   {r.area}
                 </span>
-                <span className="t-num relative hidden items-center justify-between transition-colors duration-500 group-hover:text-[var(--cat-ink)] md:col-span-3 md:flex md:text-xl">
+                <span className="t-num relative hidden items-center justify-between transition-colors duration-500 group-hover:text-paper md:col-span-3 md:flex md:text-xl">
                   <span data-flap={r.price}>{r.price}</span>
                   <Arrow className="size-6 -translate-x-3 opacity-0 transition-all duration-500 group-hover:translate-x-0 group-hover:opacity-100" />
                 </span>

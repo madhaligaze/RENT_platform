@@ -10,8 +10,6 @@ export type MapPoint = {
   lat: number;
   lng: number;
   label: string;
-  color: string;
-  ink: string;
   title?: string;
   sub?: string;
   href?: string;
@@ -94,7 +92,7 @@ export function MapView({
     };
   }, []);
 
-  // Маркеры - «таблетки» с кодом объекта в цвете категории.
+  // Маркеры: прямоугольник с кодом объекта, чёрный для всех категорий (категория цветом не кодируется).
   useEffect(() => {
     const m = map.current;
     if (!ready || !m) return;
@@ -108,9 +106,7 @@ export function MapView({
         const el = document.createElement(p.href && !onSelect ? "a" : "button");
         if (el instanceof HTMLAnchorElement && p.href) el.href = p.href;
         el.className =
-          "font-mono text-[11px] tracking-wider uppercase px-2.5 py-1.5 shadow-[0_6px_20px_-8px_rgba(0,0,0,.5)] transition-transform duration-300 hover:scale-110 whitespace-nowrap";
-        el.style.background = p.color;
-        el.style.color = p.ink;
+          "bg-ink text-paper font-mono text-[11px] tracking-wider uppercase px-2.5 py-1.5 shadow-[0_6px_20px_-8px_rgba(0,0,0,.5)] transition-transform duration-300 hover:scale-110 whitespace-nowrap";
         if (p.muted) el.style.opacity = "0.55";
         el.textContent = p.label;
         el.setAttribute("aria-label", p.title ? `${p.label} ${p.title}` : p.label);

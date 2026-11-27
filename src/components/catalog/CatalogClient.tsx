@@ -118,20 +118,14 @@ export function CatalogClient({
     () =>
       list
         .filter((p) => p.lat != null && p.lng != null)
-        .map((p) => {
-          const t = typeOf(p.typeId);
-          return {
-            id: p.id,
-            lat: p.lat!,
-            lng: p.lng!,
-            label: p.code,
-            color: t?.color ?? "#141413",
-            ink: t?.ink ?? "#fff",
-            title: tr(p.title, locale),
-            muted: p.status === "rented",
-          };
-        }),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+        .map((p) => ({
+          id: p.id,
+          lat: p.lat!,
+          lng: p.lng!,
+          label: p.code,
+          title: tr(p.title, locale),
+          muted: p.status === "rented",
+        })),
     [list, locale],
   );
 

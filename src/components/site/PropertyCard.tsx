@@ -52,7 +52,6 @@ export function PropertyCard({
       href={`/${locale}/objects/${p.slug}`}
       prefetch
       className={cn("group block", className)}
-      style={{ ["--cat" as string]: type?.color ?? "#888", ["--cat-ink" as string]: type?.ink ?? "#fff" }}
     >
       <div className="relative aspect-[4/3] overflow-hidden">
         <Picture
@@ -75,10 +74,8 @@ export function PropertyCard({
             imgClassName="scale-[1.06]"
           />
         )}
-        {/* полоса цвета категории выезжает снизу при наведении */}
-        <span className="absolute inset-x-0 bottom-0 h-1.5 origin-left scale-x-0 bg-[var(--cat)] transition-transform duration-700 ease-[var(--ease-out-quint)] group-hover:scale-x-100" />
         <div className="absolute left-3 top-3 flex items-center gap-2">
-          <span className="t-label bg-[var(--cat)] px-2.5 py-1.5 text-[var(--cat-ink)]">{p.code}</span>
+          <span className="t-label bg-paper/90 px-2.5 py-1.5 text-ink backdrop-blur">{p.code}</span>
         </div>
         <div className="absolute bottom-3 left-3 bg-paper/90 px-2.5 py-1.5 text-ink backdrop-blur">
           <StatusBadge status={p.status} dict={dict.status} availableFrom={p.availableFrom} locale={locale} />
