@@ -9,6 +9,7 @@ import { telHref, whatsappHref } from "@/shared/contact";
 import { cn } from "@/shared/cn";
 import { gsap, prefersReducedMotion } from "../motion/gsap";
 import { useLead } from "./LeadDialog";
+import { lockScroll } from "./scroll-lock";
 
 type Props = {
   locale: Locale;
@@ -76,8 +77,7 @@ export function Header({ locale, brand, phone, whatsapp, dict }: Props) {
   useEffect(() => {
     const el = menuRef.current;
     if (!menu || !el) return;
-    window.__lenis?.stop();
-    document.documentElement.style.overflow = "hidden";
+    const unlock = lockScroll();
     if (!prefersReducedMotion()) {
       const tl = gsap.timeline();
       tl.fromTo(el, { clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0% 0)", duration: 0.7, ease: "expo.inOut" });
@@ -88,8 +88,7 @@ export function Header({ locale, brand, phone, whatsapp, dict }: Props) {
     window.addEventListener("keydown", onKey);
     return () => {
       window.removeEventListener("keydown", onKey);
-      window.__lenis?.start();
-      document.documentElement.style.overflow = "";
+      unlock();
     };
   }, [menu]);
 
@@ -116,14 +115,19 @@ export function Header({ locale, brand, phone, whatsapp, dict }: Props) {
             scrolled && !menu && (onStage ? "bg-stage/70 backdrop-blur-md" : "bg-concrete/75 backdrop-blur-md"),
           )}
         >
-          <Link href={`/${locale}`} className="text-[1.35rem] font-medium tracking-[-0.06em]" aria-label={brand}>
+          <Link href={`/${locale}`} className="text-[1.3rem] font-medium tracking-[-0.03em]">
             {brand}
-            <span className="align-super text-[0.5em]">®</span>
           </Link>
 
           <nav className="ml-10 hidden items-center gap-7 text-[0.92rem] lg:flex" aria-label="Main">
             {links.map((l) => (
-              <Link key={l.href} href={l.href} className="group relative py-1">
+              <Link
+                key={l.href}
+                href={l.href}
+                // текущий раздел отмечен весом подписи (CLAUDE.md: выбранное весом, а не заливкой)
+                aria-current={!l.href.includes("#") && pathname.startsWith(l.href) ? "page" : undefined}
+                className="group relative py-1 aria-[current=page]:font-semibold"
+              >
                 {l.label}
                 <span className="absolute inset-x-0 -bottom-0.5 h-px origin-right scale-x-0 bg-current transition-transform duration-500 group-hover:origin-left group-hover:scale-x-100" />
               </Link>
@@ -171,19 +175,17 @@ export function Header({ locale, brand, phone, whatsapp, dict }: Props) {
         <div
           ref={menuRef}
           className="on-stage fixed inset-0 z-[65] flex flex-col bg-stage pt-[var(--header-h)] text-white lg:hidden"
-          data-lenis-prevent
         >
           <nav className="gutter mt-6 flex flex-col" aria-label="Mobile">
-            {links.map((l, i) => (
+            {links.map((l) => (
               <Link
                 key={l.href}
                 href={l.href}
                 onClick={() => setMenu(false)}
-                className="flex items-baseline gap-4 border-b border-white/10 py-3"
+                className="block border-b border-white/10 py-3.5"
               >
-                <span className="t-label w-6 opacity-40">0{i + 1}</span>
                 <span className="line-mask">
-                  <span data-menu-item className="line-inner text-[2.6rem] font-light leading-none tracking-[-0.05em]">
+                  <span data-menu-item className="line-inner text-[2.25rem] leading-none tracking-[-0.03em]">
                     {l.label}
                   </span>
                 </span>

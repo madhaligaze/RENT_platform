@@ -2,46 +2,66 @@
 @import "tailwindcss" source("../");
 @import "../shared/styles/tokens.css";
 
-/* Витрина: типографика, кнопки, моушн. Базовые токены - в packages/core/styles/tokens.css. */
+/* Витрина: типографика, кнопки, моушн. Базовые токены - в shared/styles/tokens.css. */
 
 @layer components {
   .gutter {
     padding-inline: var(--gutter);
   }
 
-  /* Типографика: крупный кегль, лёгкий вес, плотный трекинг - масштаб важнее жирности. */
-  .t-display {
-    font-weight: 300;
-    font-size: clamp(3.4rem, 12.5vw, 14rem);
-    line-height: 0.86;
-    letter-spacing: -0.06em;
-  }
+  /*
+    Типографика по Freitag: один гротеск весом 400, иерархия только размером, плотные
+    межстрочные. Никакого «плакатного» кегля на весь экран и лёгкого 300 с трекингом -0.06em:
+    это узнаваемый шаблон. Самый крупный текст сайта - заголовок страницы.
+  */
   .t-h1 {
-    font-weight: 300;
-    font-size: clamp(2.6rem, 7vw, 7rem);
-    line-height: 0.92;
-    letter-spacing: -0.055em;
+    font-weight: 400;
+    font-size: clamp(2.3rem, 4.6vw, 4.5rem);
+    line-height: 1;
+    letter-spacing: -0.035em;
   }
   .t-h2 {
-    font-weight: 300;
-    font-size: clamp(2.1rem, 4.6vw, 4.5rem);
-    line-height: 0.96;
-    letter-spacing: -0.05em;
+    font-weight: 400;
+    font-size: clamp(1.75rem, 2.9vw, 2.75rem);
+    line-height: 1.04;
+    letter-spacing: -0.03em;
   }
   .t-h3 {
     font-weight: 400;
-    font-size: clamp(1.35rem, 2vw, 1.85rem);
-    line-height: 1.08;
-    letter-spacing: -0.035em;
+    font-size: clamp(1.2rem, 1.45vw, 1.4rem);
+    line-height: 1.18;
+    letter-spacing: -0.015em;
   }
   .t-lead {
     font-weight: 400;
-    font-size: clamp(1.15rem, 1.55vw, 1.5rem);
-    line-height: 1.22;
-    letter-spacing: -0.03em;
+    font-size: clamp(1.1rem, 1.3vw, 1.3rem);
+    line-height: 1.36;
+    letter-spacing: -0.01em;
+  }
+  /* Крупная цифра (площадь, количество): тот же гротеск, табличные цифры. */
+  .t-figure {
+    font-weight: 400;
+    font-size: clamp(1.6rem, 2.2vw, 2.1rem);
+    line-height: 1;
+    letter-spacing: -0.025em;
+    font-variant-numeric: tabular-nums;
   }
 
-  /* Кнопки-«таблетки»: невысокие на десктопе, крупные под палец на телефоне. */
+  /* Ссылка-действие со стрелкой вместо рамки (Sociotype: «More info →»). */
+  .t-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+    transition: text-decoration-color 0.3s;
+  }
+  .t-link:hover {
+    text-decoration-color: transparent;
+  }
+
+  /* Кнопки прямоугольные (CLAUDE.md): невысокие на десктопе, крупные под палец на телефоне. */
   .pill {
     display: inline-flex;
     align-items: center;
@@ -99,6 +119,16 @@
     color: var(--color-ink);
   }
 
+  /* Выпадающий список: своя стрелка вместо системной, иначе поле не отличить от текстового. */
+  .field-select {
+    appearance: none;
+    padding-right: 2.5rem;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23141413' stroke-width='2'><path d='M6 9l6 6 6-6'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 0.9rem center;
+    background-size: 12px;
+  }
+
   .hairline {
     border-color: var(--color-line);
   }
@@ -120,13 +150,20 @@
 }
 
 @layer base {
-  /* Lenis */
-  html.lenis,
-  html.lenis body {
-    height: auto;
+  html {
+    scroll-padding-top: var(--header-h);
   }
-  .lenis.lenis-smooth [data-lenis-prevent] {
-    overscroll-behavior: contain;
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  /* Под фиксированной нижней панелью (кнопки связи, «Фильтры») низ страницы не прячется. */
+  @media (max-width: 1023px) {
+    html.has-bottom-bar body {
+      padding-bottom: calc(5.25rem + env(safe-area-inset-bottom));
+    }
   }
 
   /* Липкие панели встают под шапку и поднимаются, когда шапка прячется при скролле вниз. */

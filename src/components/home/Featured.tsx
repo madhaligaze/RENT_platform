@@ -1,14 +1,16 @@
-"use client";
-
 import Link from "next/link";
-import { useRef } from "react";
 import type { Locale } from "@/shared/i18n";
 import type { CardView, TypeView } from "@/shared/contract";
 import { PropertyCard, type CardDict } from "../site/PropertyCard";
+import { Reveal, RevealText } from "../motion/Reveal";
 import { Arrow } from "../site/bits";
-import { gsap, useGSAP, isFinePointer, prefersReducedMotion } from "../motion/gsap";
 
-/** Плёнка избранных объектов: на десктопе вертикальный скролл двигает ленту вбок, на телефоне - свайп. */
+/**
+ * Избранные объекты: обычная сетка. Раньше это была закреплённая лента, которая забирала
+ * вертикальную прокрутку и двигала карточки вбок: несколько экранов колесо не листало страницу.
+ * На телефоне лента листается пальцем вбок, на компьютере сетка видна сразу целиком.
+ * Тёмная полоса - «витрина» между светлыми главами (teenage engineering).
+ */
 export function Featured({
   items,
   types,
@@ -24,66 +26,26 @@ export function Featured({
   labels: { title: string; all: string };
   catalogHref: string;
 }) {
-  const root = useRef<HTMLElement>(null);
-  const track = useRef<HTMLDivElement>(null);
-
-  useGSAP(
-    () => {
-      const el = root.current!;
-      gsap.set(el.querySelectorAll("[data-reveal]"), { visibility: "visible" });
-      if (prefersReducedMotion() || !isFinePointer() || !track.current) return;
-      const distance = () => track.current!.scrollWidth - window.innerWidth;
-      gsap.to(track.current, {
-        x: () => -distance(),
-        ease: "none",
-        scrollTrigger: {
-          trigger: el,
-          start: "top top",
-          end: () => `+=${distance()}`,
-          pin: true,
-          scrub: 0.8,
-          invalidateOnRefresh: true,
-        },
-      });
-    },
-    { scope: root },
-  );
-
   if (!items.length) return null;
   const typeOf = (id: number) => types.find((t) => t.id === id);
 
   return (
-    // Закреплённый блок занимает ровно экран: сверху отступ под шапку, а ширина карточек считается
-    // от высоты окна (фото 4:3 + подписи ≈ 29rem), чтобы заголовок и подписи влезали и на низком ноутбуке.
-    <section ref={root} data-tone="stage" className="on-stage relative overflow-hidden bg-stage py-20 text-white lg:flex lg:h-svh lg:flex-col lg:justify-center lg:py-0 lg:pt-[var(--header-h)]">
-      <div className="gutter mb-10 flex items-end justify-between gap-6 lg:mb-12">
-        <h2 className="t-h2" data-reveal>
+    <section data-tone="stage" className="on-stage bg-stage py-16 text-white lg:py-24">
+      <div className="gutter mb-8 flex items-end justify-between gap-6 lg:mb-12">
+        <RevealText as="h2" className="t-h2">
           {labels.title}
-          <sup className="t-label ml-2 align-top opacity-50">{String(items.length).padStart(2, "0")}</sup>
-        </h2>
-        <Link href={catalogHref} className="pill pill-line hidden sm:inline-flex">
+        </RevealText>
+        <Link href={catalogHref} className="t-link shrink-0 text-[0.95rem]">
           {labels.all} <Arrow />
         </Link>
       </div>
-      <div
-        ref={track}
-        className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto px-[var(--gutter)] pb-2 lg:snap-none lg:gap-6 lg:overflow-visible lg:pb-0"
-      >
+      <Reveal className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto px-[var(--gutter)] sm:grid sm:grid-cols-2 sm:gap-x-5 sm:gap-y-12 sm:overflow-visible lg:grid-cols-4">
         {items.map((p) => (
-          <div key={p.id} className="w-[82vw] shrink-0 snap-start sm:w-[46vw] lg:w-[min(32vw,calc((100svh-29rem)*1.33))]">
-            <PropertyCard p={p} type={typeOf(p.typeId)} locale={locale} dict={dict} variant="stage" sizes="(min-width: 1024px) 38vw, 82vw" />
+          <div key={p.id} data-stagger className="w-[78vw] shrink-0 snap-start sm:w-auto">
+            <PropertyCard p={p} type={typeOf(p.typeId)} locale={locale} dict={dict} variant="stage" sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 78vw" />
           </div>
         ))}
-        <Link
-          href={catalogHref}
-          className="group flex w-[60vw] shrink-0 snap-start flex-col justify-end border-l border-white/15 pl-6 sm:w-[30vw] lg:w-[22vw]"
-        >
-          <span className="t-h2">{labels.all}</span>
-          <span className="mt-6 grid size-16 place-items-center bg-white text-ink transition-transform duration-500 group-hover:translate-x-2">
-            <Arrow className="size-6" />
-          </span>
-        </Link>
-      </div>
+      </Reveal>
     </section>
   );
 }

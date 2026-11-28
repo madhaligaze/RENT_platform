@@ -6,6 +6,7 @@ import type { Locale } from "@/shared/i18n";
 import { telHref, whatsappHref } from "@/shared/contact";
 import { gsap, prefersReducedMotion } from "../motion/gsap";
 import { LeadForm } from "./LeadForm";
+import { lockScroll } from "./scroll-lock";
 
 type Target = { propertyId?: string; label?: string; whatsappText?: string } | null;
 type Ctx = { open: (target?: Target) => void };
@@ -44,18 +45,22 @@ export function LeadProvider({
       lastFocus.current?.focus?.();
     };
     if (prefersReducedMotion() || !panel.current) return done();
-    const mobile = window.innerWidth < 768;
-    gsap.to(panel.current, { [mobile ? "yPercent" : "xPercent"]: 100, duration: 0.5, ease: "power3.in" });
+    // телефон: шторка уходит вниз; компьютер: окно по центру гаснет и чуть опускается
+    if (window.innerWidth < 768) gsap.to(panel.current, { yPercent: 100, duration: 0.5, ease: "power3.in" });
+    else gsap.to(panel.current, { y: 16, autoAlpha: 0, duration: 0.3, ease: "power2.in" });
     gsap.to(backdrop.current, { autoAlpha: 0, duration: 0.4, onComplete: done });
   }, []);
 
   useEffect(() => {
     if (!isOpen) return;
-    window.__lenis?.stop();
-    document.documentElement.style.overflow = "hidden";
-    const mobile = window.innerWidth < 768;
+    const unlock = lockScroll();
     if (!prefersReducedMotion() && panel.current) {
-      gsap.fromTo(panel.current, { [mobile ? "yPercent" : "xPercent"]: 100 }, { [mobile ? "yPercent" : "xPercent"]: 0, duration: 0.8, ease: "expo.out" });
+      if (window.innerWidth < 768) {
+        gsap.fromTo(panel.current, { yPercent: 100 }, { yPercent: 0, duration: 0.8, ease: "expo.out" });
+      } else {
+        // только opacity, не autoAlpha: из visibility:hidden поле «Имя» не принимает фокус
+        gsap.fromTo(panel.current, { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: "expo.out" });
+      }
       gsap.fromTo(backdrop.current, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5 });
     }
     panel.current?.querySelector<HTMLInputElement>("input[name=name]")?.focus({ preventScroll: true });
@@ -63,8 +68,7 @@ export function LeadProvider({
     window.addEventListener("keydown", onKey);
     return () => {
       window.removeEventListener("keydown", onKey);
-      window.__lenis?.start();
-      document.documentElement.style.overflow = "";
+      unlock();
     };
   }, [isOpen, close]);
 
@@ -72,12 +76,13 @@ export function LeadProvider({
     <LeadContext value={{ open }}>
       {children}
       {isOpen && (
-        <div className="fixed inset-0 z-[90]" role="dialog" aria-modal="true" aria-labelledby="lead-title">
+        // Телефон: шторка снизу (скругление разрешено только ей, CLAUDE.md). Компьютер: окно по центру.
+        // Центрирует flex-контейнер, а не translate: transform панели целиком у GSAP.
+        <div className="fixed inset-0 z-[90] flex items-end md:items-center md:justify-center md:p-8" role="dialog" aria-modal="true" aria-labelledby="lead-title">
           <div ref={backdrop} className="absolute inset-0 bg-stage/60 backdrop-blur-sm" onClick={close} />
           <div
             ref={panel}
-            data-lenis-prevent
-            className="on-stage absolute inset-x-0 bottom-0 max-h-[92svh] overflow-y-auto rounded-t-3xl bg-stage px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-5 text-white md:inset-y-0 md:left-auto md:right-0 md:max-h-none md:w-[min(560px,100vw)] md:rounded-none md:px-10 md:pt-8"
+            className="on-stage relative max-h-[92svh] w-full overflow-y-auto rounded-t-3xl bg-stage px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-5 text-white md:max-h-full md:w-[min(640px,100%)] md:rounded-none md:px-10 md:py-9"
           >
             <div className="mx-auto mb-4 h-1 w-10 bg-white/25 md:hidden" />
             <div className="flex items-start justify-between gap-6">
@@ -94,10 +99,11 @@ export function LeadProvider({
                 </svg>
               </button>
             </div>
-            <div className="mt-8">
-              <LeadForm dict={dict} locale={locale} propertyId={target?.propertyId} compact />
+            <div className="mt-8 md:mt-6">
+              {/* в две колонки от 640 px: окно по центру не должно быть выше экрана */}
+              <LeadForm dict={dict} locale={locale} propertyId={target?.propertyId} />
             </div>
-            <div className="mt-10 grid grid-cols-2 gap-3 border-t border-white/15 pt-6">
+            <div className="mt-10 grid grid-cols-2 gap-3 border-t border-white/15 pt-6 md:mt-8 md:pt-5">
               <a href={whatsappHref(whatsapp, target?.whatsappText)} target="_blank" rel="noopener" className="pill pill-line">
                 {dict.whatsapp}
               </a>

@@ -151,10 +151,18 @@ async function PropertyContent({ params }: Pick<PageProps<"/[lang]/objects/[slug
             {figures.map((f) => (
               <div key={f.label} data-stagger className="border-t border-ink pt-3">
                 <dt className="t-label opacity-60">{f.label}</dt>
-                <dd className="t-num mt-2 text-[1.7rem] font-light leading-none tracking-[-0.04em] lg:text-[2.1rem]">{f.value}</dd>
+                <dd className="t-figure mt-2">{f.value}</dd>
               </div>
             ))}
           </dl>
+          {/* На телефоне цена была только в самом низу, после карты. Цена - главный вопрос арендатора,
+              поэтому здесь она сразу под цифрами; на компьютере её держит липкая колонка справа. */}
+          <div data-stagger className="border-t border-line pt-3 lg:hidden">
+            <PriceBlock p={p} dict={dict} locale={locale} size="lg" />
+            <p className="t-label mt-2 text-ink-3">
+              {p.vatIncluded ? dict.price.vat : dict.price.noVat}, {p.utilitiesIncluded ? dict.price.utilities : dict.price.noUtilities}
+            </p>
+          </div>
         </Reveal>
       </header>
 
@@ -162,7 +170,7 @@ async function PropertyContent({ params }: Pick<PageProps<"/[lang]/objects/[slug
         <Gallery photos={p.photos} title={title} labels={{ all: dict.property.gallery, close: dict.nav.close, prev: "←", next: "→" }} />
       </div>
 
-      <div className="gutter grid gap-14 py-14 pb-32 lg:grid-cols-12 lg:gap-10 lg:py-20">
+      <div className="gutter grid gap-14 py-14 lg:grid-cols-12 lg:gap-10 lg:py-20">
         <div className="space-y-16 lg:col-span-7">
           {p.status === "rented" && (
             <p className="border-l-2 border-ink py-1 pl-4 text-ink-2">{dict.property.rentedNote}</p>
@@ -236,9 +244,9 @@ async function PropertyContent({ params }: Pick<PageProps<"/[lang]/objects/[slug
           )}
         </div>
 
-        <aside className="lg:col-span-4 lg:col-start-9">
+        {/* на телефоне цена уже в шапке страницы, а связь в нижней панели */}
+        <aside className="max-lg:hidden lg:col-span-4 lg:col-start-9">
           <div className="sticky-under-header sticky space-y-6 border border-line bg-paper p-6 lg:mt-0 lg:p-8" style={{ top: "calc(var(--header-h) + 1.5rem)" }}>
-            <div className="h-1.5 w-16 bg-ink" />
             <PriceBlock p={p} dict={dict} locale={locale} size="lg" />
             <ul className="t-label space-y-1.5 opacity-60">
               <li>{p.vatIncluded ? dict.price.vat : dict.price.noVat}</li>

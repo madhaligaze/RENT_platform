@@ -9,6 +9,7 @@ import { PropertyCard, type CardDict } from "../site/PropertyCard";
 import { MapView, type MapPoint } from "../site/MapView";
 import { useLead } from "../site/LeadDialog";
 import { Flip, gsap, prefersReducedMotion } from "../motion/gsap";
+import { lockScroll, markBottomBar } from "../site/scroll-lock";
 
 export type Filters = {
   type: string;
@@ -58,6 +59,7 @@ export function CatalogClient({
   const grid = useRef<HTMLDivElement>(null);
   const flipState = useRef<Flip.FlipState | null>(null);
   const { open: openLead } = useLead();
+  useEffect(() => markBottomBar(), []);
 
   const update = useCallback((patch: Partial<Filters>) => {
     if (grid.current && !prefersReducedMotion()) {
@@ -152,7 +154,7 @@ export function CatalogClient({
     <>
       <label className="block">
         <span className="t-label mb-2 block opacity-60">{dict.catalog.district}</span>
-        <select value={f.district} onChange={(e) => update({ district: e.target.value })} className={cn(field, "appearance-none")}>
+        <select value={f.district} onChange={(e) => update({ district: e.target.value })} className={cn(field, "field-select")}>
           <option value="">{dict.catalog.anyDistrict}</option>
           {districts.map((d) => (
             <option key={d.id} value={d.id}>
@@ -170,7 +172,7 @@ export function CatalogClient({
       </div>
       <label className="block">
         <span className="t-label mb-2 block opacity-60">{dict.catalog.sort}</span>
-        <select value={f.sort} onChange={(e) => update({ sort: e.target.value as Filters["sort"] })} className={cn(field, "appearance-none")}>
+        <select value={f.sort} onChange={(e) => update({ sort: e.target.value as Filters["sort"] })} className={cn(field, "field-select")}>
           <option value="default">{dict.catalog.sortDefault}</option>
           <option value="area_asc">{dict.catalog.sortAreaAsc}</option>
           <option value="area_desc">{dict.catalog.sortAreaDesc}</option>
@@ -179,10 +181,11 @@ export function CatalogClient({
         </select>
       </label>
       <label className="flex h-12 cursor-pointer items-center gap-3 self-end lg:h-10">
-        <span className={cn("relative h-6 w-11 transition-colors", f.avail ? "bg-ink" : "bg-ink/20")}>
+        {/* поле перед переключателем: фокус с клавиатуры виден на самом переключателе */}
+        <input type="checkbox" className="peer sr-only" checked={f.avail} onChange={(e) => update({ avail: e.target.checked })} />
+        <span className={cn("relative h-6 w-11 shrink-0 transition-colors peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ink", f.avail ? "bg-ink" : "bg-ink/20")}>
           <span className={cn("absolute top-0.5 size-5 bg-white transition-transform", f.avail ? "translate-x-[22px]" : "translate-x-0.5")} />
         </span>
-        <input type="checkbox" className="sr-only" checked={f.avail} onChange={(e) => update({ avail: e.target.checked })} />
         <span>{dict.catalog.onlyAvailable}</span>
       </label>
     </>
@@ -203,7 +206,7 @@ export function CatalogClient({
 
       <div className="gutter flex items-center justify-between py-5">
         <p className="t-label opacity-60">
-          {dict.catalog.found}: <span className="t-num">{list.length}</span>
+          {dict.catalog.found} <span className="t-num">{list.length}</span>
           {activeCount > 0 && (
             <button type="button" onClick={() => update({ ...emptyFilters, view: f.view })} className="ml-4 underline underline-offset-4">
               {dict.catalog.reset}
@@ -262,9 +265,9 @@ export function CatalogClient({
 
       {/* Мобильные фильтры: кнопка внизу + шторка */}
       <div className="fixed inset-x-0 bottom-0 z-40 flex justify-center pb-[max(1rem,env(safe-area-inset-bottom))] lg:hidden">
-        <button type="button" onClick={() => setSheet(true)} className="pill pill-ink h-14! px-7! shadow-[0_12px_30px_-10px_rgba(0,0,0,.5)]">
+        <button type="button" onClick={() => setSheet(true)} className="pill pill-ink h-14! px-7!">
           {dict.catalog.filters}
-          {activeCount > 0 && <span className="t-label grid size-6 place-items-center bg-concrete text-ink">{activeCount}</span>}
+          {activeCount > 0 && <span className="t-num grid size-6 place-items-center bg-concrete text-sm text-ink">{activeCount}</span>}
         </button>
       </div>
       {sheet && (
@@ -321,24 +324,28 @@ function ViewToggle({ view, onChange, dict }: { view: Filters["view"]; onChange:
 
 function FilterSheet({ children, onClose, title, closeLabel }: { children: React.ReactNode; onClose: () => void; title: string; closeLabel: string }) {
   const panel = useRef<HTMLDivElement>(null);
+  // onClose приходит новой функцией на каждый рендер; держим её в ref, чтобы шторка
+  // не выезжала заново при каждом изменении фильтра внутри неё
+  const closeRef = useRef(onClose);
   useEffect(() => {
-    window.__lenis?.stop();
-    document.documentElement.style.overflow = "hidden";
+    closeRef.current = onClose;
+  });
+  useEffect(() => {
+    const unlock = lockScroll();
     if (panel.current && !prefersReducedMotion()) {
       gsap.fromTo(panel.current, { yPercent: 100 }, { yPercent: 0, duration: 0.6, ease: "expo.out" });
     }
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && closeRef.current();
     window.addEventListener("keydown", onKey);
     return () => {
       window.removeEventListener("keydown", onKey);
-      window.__lenis?.start();
-      document.documentElement.style.overflow = "";
+      unlock();
     };
-  }, [onClose]);
+  }, []);
   return (
     <div className="fixed inset-0 z-[80] lg:hidden" role="dialog" aria-modal="true" aria-label={title}>
       <div className="absolute inset-0 bg-stage/50" onClick={onClose} />
-      <div ref={panel} className="absolute inset-x-0 bottom-0 max-h-[88svh] overflow-y-auto rounded-t-3xl bg-concrete px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-4" data-lenis-prevent>
+      <div ref={panel} className="absolute inset-x-0 bottom-0 max-h-[88svh] overflow-y-auto rounded-t-3xl bg-concrete px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-4">
         <div className="mx-auto mb-5 h-1 w-10 bg-ink/20" />
         <div className="mb-6 flex items-center justify-between">
           <p className="t-h3">{title}</p>

@@ -1,14 +1,13 @@
 import { getCatalog, getSite, getTaxonomy } from "@/lib/data";
 import { getDictionary, getLocale } from "@/i18n/server";
+import { countOf } from "@/i18n/plural";
 import { tr } from "@/shared/i18n";
 import { formatArea, formatNumber } from "@/shared/format";
 import { pricePerM2 } from "@/shared/contract";
 import { Hero } from "@/components/home/Hero";
-import { Board, type BoardRow } from "@/components/home/Board";
+import { Types, type TypeRow } from "@/components/home/Types";
 import { Featured } from "@/components/home/Featured";
-import { Chapters, type Chapter } from "@/components/home/Chapters";
-import { Manifesto } from "@/components/home/Manifesto";
-import { Steps } from "@/components/home/Steps";
+import { How } from "@/components/home/How";
 import { Contact } from "@/components/home/Contact";
 import { MapView, type MapPoint } from "@/components/site/MapView";
 import { RevealText } from "@/components/motion/Reveal";
@@ -26,30 +25,23 @@ export default async function HomePage() {
   const freeArea = available.reduce((s, p) => s + p.area, 0);
   const base = `/${locale}/objects`;
 
-  const rows: BoardRow[] = types.map((t) => {
+  const rows: TypeRow[] = types.map((t) => {
     const items = available.filter((p) => p.typeId === t.id);
     const prices = items.map(pricePerM2).filter((x): x is number => x != null);
+    const lo = Math.min(...items.map((p) => p.areaMin ?? p.area));
+    const hi = Math.max(...items.map((p) => p.area));
     return {
       slug: t.slug,
       name: tr(t.plural, locale),
-      count: items.length,
-      area: formatArea(items.reduce((s, p) => s + p.area, 0), locale),
-      price: prices.length ? `${dict.catalog.from} ${formatNumber(Math.min(...prices), locale)} ${dict.units.perM2}` : "-",
-      href: `${base}?type=${t.slug}`,
-    };
-  });
-
-  const chapters: Chapter[] = types.map((t) => {
-    const items = available.filter((p) => p.typeId === t.id);
-    const areas = items.map((p) => p.areaMin ?? p.area);
-    return {
-      slug: t.slug,
-      title: tr(t.plural, locale),
       cover: t.cover,
       count: items.length,
-      stat: areas.length
-        ? `${dict.catalog.from} ${formatArea(Math.min(...areas), locale)} ${dict.catalog.to} ${formatArea(Math.max(...items.map((p) => p.area)), locale)}`
-        : dict.catalog.nothing,
+      countText: items.length ? countOf(items.length, dict.home.freeCount, locale) : dict.home.noneFree,
+      range: !items.length
+        ? null
+        : lo === hi
+          ? formatArea(hi, locale)
+          : `${dict.catalog.from} ${formatNumber(lo, locale, 1)} ${dict.catalog.to} ${formatArea(hi, locale)}`,
+      price: prices.length ? `${dict.catalog.from} ${formatNumber(Math.min(...prices), locale)} ${dict.units.perM2}` : null,
       href: `${base}?type=${t.slug}`,
     };
   });
@@ -57,18 +49,16 @@ export default async function HomePage() {
   const featured = catalog.filter((p) => p.featured && p.status !== "rented");
   const points: MapPoint[] = catalog
     .filter((p) => p.lat != null && p.lng != null)
-    .map((p) => {
-      return {
-        id: p.id,
-        lat: p.lat!,
-        lng: p.lng!,
-        label: p.code,
-        title: tr(p.title, locale),
-        sub: `${formatArea(p.area, locale)}, ${dict.status[p.status].toLowerCase()}`,
-        href: `${base}/${p.slug}`,
-        muted: p.status === "rented",
-      };
-    });
+    .map((p) => ({
+      id: p.id,
+      lat: p.lat!,
+      lng: p.lng!,
+      label: p.code,
+      title: tr(p.title, locale),
+      sub: `${formatArea(p.area, locale)}, ${dict.status[p.status].toLowerCase()}`,
+      href: `${base}/${p.slug}`,
+      muted: p.status === "rented",
+    }));
 
   const cardDict = { status: dict.status, price: dict.price, units: dict.units, property: dict.property };
 
@@ -76,34 +66,19 @@ export default async function HomePage() {
     <>
       <Hero
         kicker={tr(site.hero.kicker, locale)}
-        title={tr(site.hero.title, locale)}
+        // перенос строки из старого слогана не навязываем: заголовок переносится по ширине
+        title={tr(site.hero.title, locale).replace(/\s*\n\s*/g, " ")}
         subtitle={tr(site.hero.subtitle, locale)}
         desktop={site.heroMedia.desktop}
         mobile={site.heroMedia.mobile}
-        freeArea={Math.round(freeArea)}
-        freeCount={available.length}
-        locale={locale}
+        facts={[
+          { label: dict.home.freeNow, value: countOf(available.length, dict.home.objects, locale) },
+          { label: dict.home.freeArea, value: formatArea(Math.round(freeArea), locale) },
+        ]}
         catalogHref={base}
-        labels={{
-          freeNow: dict.home.freeNow,
-          objects: dict.home.objects,
-          catalog: dict.nav.catalog,
-          request: dict.nav.request,
-          scroll: dict.home.scroll,
-          m2: dict.units.m2,
-        }}
+        labels={{ catalog: dict.nav.catalog, request: dict.nav.request }}
       />
-      <Board
-        rows={rows}
-        labels={{
-          title: dict.home.board,
-          hint: dict.home.boardHint,
-          type: dict.catalog.type,
-          count: dict.status.available,
-          area: dict.catalog.area,
-          price: dict.price.perM2,
-        }}
-      />
+      <Types rows={rows} labels={{ title: dict.home.typesTitle, open: dict.home.typesOpen }} />
       <Featured
         items={featured}
         types={types}
@@ -112,18 +87,20 @@ export default async function HomePage() {
         catalogHref={base}
         labels={{ title: dict.home.featured, all: dict.home.allObjects }}
       />
-      <Chapters items={chapters} labels={{ title: dict.home.categoriesTitle, available: dict.home.categoryCount, open: dict.nav.catalog }} />
-      <Manifesto title={tr(site.home.manifestoTitle, locale)} text={tr(site.home.manifestoText, locale)} />
-      <Steps
-        title={dict.home.howTitle}
+      <How
+        title={tr(site.home.manifestoTitle, locale)}
+        text={tr(site.home.manifestoText, locale)}
+        stepsTitle={dict.home.howTitle}
         steps={site.home.steps.map((s) => ({ title: tr(s.title, locale), text: tr(s.text, locale) }))}
       />
-      <section data-tone="concrete" className="gutter py-20 lg:py-32">
-        <RevealText as="h2" className="t-h2 mb-10">
-          {dict.home.mapTitle}
-        </RevealText>
-        <MapView points={points} className="h-[62svh] min-h-[420px] w-full lg:h-[78vh]" />
-      </section>
+      {points.length > 0 && (
+        <section data-tone="concrete" className="gutter py-16 lg:py-24">
+          <RevealText as="h2" className="t-h2 mb-8 lg:mb-12">
+            {dict.home.mapTitle}
+          </RevealText>
+          <MapView points={points} className="h-[62svh] min-h-[420px] w-full lg:h-[72vh]" />
+        </section>
+      )}
       <Contact site={site} dict={dict} locale={locale} />
     </>
   );

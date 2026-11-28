@@ -4,7 +4,7 @@ import Link from "next/link";
 import { fontVars } from "./fonts";
 
 export const metadata: Metadata = {
-  title: "404",
+  title: "Нет такой страницы",
   robots: { index: false },
 };
 
@@ -18,7 +18,7 @@ export default function GlobalNotFound() {
           </Link>
           <div>
             <p className="t-label mb-6 opacity-50">404</p>
-            <h1 className="t-display">Нет такой страницы</h1>
+            <h1 className="t-h1">Нет такой страницы</h1>
             <p className="t-lead mt-8 max-w-[40ch] opacity-70">
               Возможно, объект сняли с публикации. Page not found. Мұндай бет жоқ.
             </p>

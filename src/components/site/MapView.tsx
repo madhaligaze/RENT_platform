@@ -105,9 +105,11 @@ export function MapView({
       for (const p of points) {
         const el = document.createElement(p.href && !onSelect ? "a" : "button");
         if (el instanceof HTMLAnchorElement && p.href) el.href = p.href;
-        el.className =
-          "bg-ink text-paper font-mono text-[11px] tracking-wider uppercase px-2.5 py-1.5 shadow-[0_6px_20px_-8px_rgba(0,0,0,.5)] transition-transform duration-300 hover:scale-110 whitespace-nowrap";
-        if (p.muted) el.style.opacity = "0.55";
+        // сданное помещение - светлая метка с приглушённым кодом: состояние без цвета
+        el.className = [
+          "t-num whitespace-nowrap border px-2 py-1 text-[12px] font-medium leading-none transition-transform duration-300 hover:scale-110",
+          p.muted ? "border-ink/25 bg-paper text-ink-3" : "border-ink bg-ink text-white",
+        ].join(" ");
         el.textContent = p.label;
         el.setAttribute("aria-label", p.title ? `${p.label} ${p.title}` : p.label);
         if (onSelect) el.addEventListener("click", () => onSelect(p.id));
@@ -138,5 +140,5 @@ export function MapView({
     if (p && map.current) map.current.easeTo({ center: [p.lng, p.lat], duration: 800 });
   }, [activeId, points]);
 
-  return <div ref={box} className={cn("bg-concrete-deep", className)} data-lenis-prevent />;
+  return <div ref={box} className={cn("bg-concrete-deep", className)} />;
 }

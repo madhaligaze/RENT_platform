@@ -14,10 +14,10 @@
    ▲                         │
    └──── POST /api/revalidate┘   (после каждого изменения в админке)
                              │
-                    Postgres · Cloudflare R2 · Telegram · SMTP
+                    Postgres, Cloudflare R2, Telegram, SMTP
 ```
 
-**Стек:** Next.js 16 (Cache Components / PPR), React 19, Tailwind 4, GSAP + Lenis, MapLibre · Fastify 5, Drizzle ORM, Postgres, sharp.
+**Стек:** Next.js 16 (Cache Components / PPR), React 19, Tailwind 4, GSAP, MapLibre. Бэкенд: Fastify 5, Drizzle ORM, Postgres, sharp.
 
 ## Локальный запуск
 

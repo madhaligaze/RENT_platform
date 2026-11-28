@@ -47,12 +47,11 @@ export function PropertyCard({
   const title = tr(p.title, locale);
   const hl = highlightValues(p, type, locale, dict).slice(0, 2);
   const muted = p.status === "rented";
+  const meta = [tr(type?.name, locale), p.district ? tr(p.district.name, locale) : ""].filter(Boolean).join(", ");
   return (
-    <Link
-      href={`/${locale}/objects/${p.slug}`}
-      prefetch
-      className={cn("group block", className)}
-    >
+    // Фото без плашек: код, статус и тип стоят в подписи под ним (Freitag, Bang & Olufsen:
+    // ячейку товара не загромождают метками, фото идёт во весь край).
+    <Link href={`/${locale}/objects/${p.slug}`} prefetch className={cn("group block", className)}>
       <div className="relative aspect-[4/3] overflow-hidden">
         <Picture
           media={p.photos[0]}
@@ -61,7 +60,7 @@ export function PropertyCard({
           priority={priority}
           className="absolute inset-0"
           imgClassName={cn(
-            "transition-transform duration-[1.2s] ease-[var(--ease-out-quint)] group-hover:scale-[1.06]",
+            "transition-transform duration-[1.2s] ease-[var(--ease-out-quint)] group-hover:scale-[1.04]",
             muted && "grayscale-[0.7]",
           )}
         />
@@ -71,45 +70,36 @@ export function PropertyCard({
             alt=""
             sizes={sizes}
             className="absolute inset-0 opacity-0 transition-opacity duration-700 group-hover:opacity-100 max-lg:hidden"
-            imgClassName="scale-[1.06]"
           />
         )}
-        <div className="absolute left-3 top-3 flex items-center gap-2">
-          <span className="t-label bg-paper/90 px-2.5 py-1.5 text-ink backdrop-blur">{p.code}</span>
-        </div>
-        <div className="absolute bottom-3 left-3 bg-paper/90 px-2.5 py-1.5 text-ink backdrop-blur">
-          <StatusBadge status={p.status} dict={dict.status} availableFrom={p.availableFrom} locale={locale} />
-        </div>
       </div>
 
-      <div className={cn("pt-4", variant === "stage" ? "text-white" : "text-ink")}>
-        <div className="t-label flex flex-wrap gap-x-4 opacity-70">
-          <span>{tr(type?.name, locale)}</span>
-          {p.district && <span>{tr(p.district.name, locale)}</span>}
+      <div className={cn("pt-3", variant === "stage" ? "text-white" : "text-ink")}>
+        <div className="t-label flex justify-between gap-4 opacity-60">
+          <span className="truncate">{meta}</span>
+          <span className="t-num shrink-0">{p.code}</span>
         </div>
-        <h3 className="t-h3 mt-2 text-balance">{title}</h3>
+        <h3 className="t-h3 mt-1.5 text-balance">{title}</h3>
         <div
           className={cn(
-            "mt-4 grid grid-cols-[auto_1fr] items-end gap-x-6 border-t pt-3",
+            "mt-3 grid grid-cols-[auto_1fr] items-end gap-x-6 border-t pt-3",
             variant === "stage" ? "border-line-inv" : "border-line",
           )}
         >
-          <span className="t-num text-2xl font-light tracking-[-0.04em] lg:text-3xl">{formatArea(p.area, locale)}</span>
-          {/* сданное помещение: цена зачёркнута - статус читается без цвета */}
+          <span className="t-figure">{formatArea(p.area, locale)}</span>
+          {/* сданное помещение: цена зачёркнута, статус читается без цвета */}
           <span className={cn("justify-self-end text-right text-[0.95rem]", muted && "line-through decoration-1 opacity-50")}>
             <PriceBlock p={p} dict={dict} locale={locale} />
           </span>
         </div>
-        {hl.length > 0 && (
-          <dl className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm opacity-70">
-            {hl.map((h) => (
-              <div key={h.label} className="flex gap-1.5">
-                <dt>{h.label}:</dt>
-                <dd>{h.value}</dd>
-              </div>
-            ))}
-          </dl>
-        )}
+        <div className="mt-2.5 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+          <StatusBadge status={p.status} dict={dict.status} availableFrom={p.availableFrom} locale={locale} className="text-sm" />
+          {hl.map((h) => (
+            <span key={h.label} className="opacity-60">
+              {h.label}: {h.value}
+            </span>
+          ))}
+        </div>
       </div>
     </Link>
   );

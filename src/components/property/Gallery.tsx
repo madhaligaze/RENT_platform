@@ -5,6 +5,7 @@ import type { MediaView } from "@/shared/contract";
 import { cn } from "@/shared/cn";
 import { Picture } from "@/shared/ui/Picture";
 import { gsap, prefersReducedMotion, useGSAP } from "../motion/gsap";
+import { lockScroll } from "../site/scroll-lock";
 
 /** Галерея: мозаика на десктопе, свайп-лента на телефоне, полноэкранный просмотр по нажатию. */
 export function Gallery({
@@ -120,8 +121,7 @@ function Lightbox({
   );
 
   useEffect(() => {
-    window.__lenis?.stop();
-    document.documentElement.style.overflow = "hidden";
+    const unlock = lockScroll();
     if (box.current && !prefersReducedMotion()) gsap.fromTo(box.current, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.4 });
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
@@ -131,8 +131,7 @@ function Lightbox({
     window.addEventListener("keydown", onKey);
     return () => {
       window.removeEventListener("keydown", onKey);
-      window.__lenis?.start();
-      document.documentElement.style.overflow = "";
+      unlock();
     };
   }, [go, onClose]);
 

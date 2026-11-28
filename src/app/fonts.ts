@@ -1,17 +1,16 @@
-import { Inter_Tight, JetBrains_Mono } from "next/font/google";
+import { Golos_Text } from "next/font/google";
 
-export const interTight = Inter_Tight({
+/**
+ * Одна гарнитура на весь сайт: неогротеск Golos Text.
+ * Откуда: ведущий референс Freitag (refero) держит всё на одном швейцарском гротеске Akkurat
+ * весом 400; Golos ближайший к нему свободный шрифт с полным казахским набором
+ * (ә ғ қ ң ө ұ ү һ і, подмножество cyrillic-ext). Подробно: docs/design-references.md.
+ */
+export const golos = Golos_Text({
   subsets: ["latin", "latin-ext", "cyrillic", "cyrillic-ext"],
-  weight: ["300", "400", "500"],
-  variable: "--font-inter-tight",
+  weight: ["400", "500", "600"],
+  variable: "--font-golos",
   display: "swap",
 });
 
-export const jetbrains = JetBrains_Mono({
-  subsets: ["latin", "cyrillic", "cyrillic-ext"],
-  weight: ["400", "500"],
-  variable: "--font-jetbrains",
-  display: "swap",
-});
-
-export const fontVars = `${interTight.variable} ${jetbrains.variable}`;
+export const fontVars = golos.variable;

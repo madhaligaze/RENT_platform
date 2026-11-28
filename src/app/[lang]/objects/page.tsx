@@ -59,8 +59,8 @@ export default async function CatalogPage({ searchParams }: PageProps<"/[lang]/o
           {dict.catalog.title}
         </RevealText>
         <Reveal immediate delay={0.2} className="lg:col-span-4 lg:self-end">
-          <p className="t-label mb-3 opacity-60">
-            {dict.status.available}: <span className="t-num">{available}</span> / <span className="t-num">{items.length}</span>
+          <p className="t-label mb-3 text-ink-3">
+            {dict.status.available} <span className="t-num">{available}</span> {dict.units.of} <span className="t-num">{items.length}</span>
           </p>
           <p className="max-w-[40ch] text-ink-2">{dict.catalog.lead}</p>
         </Reveal>

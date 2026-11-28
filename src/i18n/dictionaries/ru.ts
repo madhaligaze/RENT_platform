@@ -1,3 +1,5 @@
+import type { PluralForms } from "../plural";
+
 const ru = {
   nav: {
     catalog: "Каталог",
@@ -35,16 +37,16 @@ const ru = {
   },
   home: {
     freeNow: "Свободно сейчас",
-    objects: "объектов",
-    board: "Табло доступности",
-    boardHint: "Обновляется в тот же час, когда помещение занимают",
+    freeArea: "Свободная площадь",
+    objects: { one: "объект", few: "объекта", many: "объектов", other: "объекта" } as PluralForms,
+    freeCount: { one: "свободное", few: "свободных", many: "свободных", other: "свободных" } as PluralForms,
+    noneFree: "Свободных нет",
+    typesTitle: "Что сейчас свободно",
+    typesOpen: "Смотреть",
     featured: "Избранные объекты",
     allObjects: "Все объекты",
-    categoriesTitle: "Подберите формат",
-    categoryCount: "в наличии",
     howTitle: "Как арендовать",
-    mapTitle: "На карте",
-    scroll: "Листайте",
+    mapTitle: "Объекты на карте",
   },
   catalog: {
     title: "Каталог помещений",
