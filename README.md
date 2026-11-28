@@ -27,7 +27,7 @@ pnpm dev     # база + бэкенд + витрина + админка
 ```
 
 - витрина - http://localhost:3000
-- админка - http://localhost:3001 - вход `admin@local` / `admin12345`
+- админка - http://localhost:3001 - вход `admin` / `admin`
 - API - http://localhost:4000
 
 `pnpm dev` поднимает локальный Postgres (PGlite, данные в `.data/`), бэкенд сам накатывает миграции и демо-объекты. Docker не нужен. Чистая база - удалить `.data/`.
